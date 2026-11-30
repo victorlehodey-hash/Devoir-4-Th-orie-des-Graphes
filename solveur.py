@@ -39,6 +39,7 @@ def solve_scenario(data, cfg):
     speed_factor = cfg.get("speed_factor", 1.0)
     min_named = cfg.get("min_req_named_m")
     min_unnamed = cfg.get("min_req_unnamed_m")
+    objective = cfg.get("objective", "time")
 
     # 1. Filtrage dynamique du graphe selon le scénario
     G_raw = nx.MultiDiGraph()
@@ -66,6 +67,10 @@ def solve_scenario(data, cfg):
                 e_copy["required"] = (
                     (e["piste_total_len_m"] >= min_unnamed) if is_u else (e["piste_total_len_m"] >= min_named)
                 )
+        if objective == "min_lifts" :
+            e_copy["opt_weight"] = 1.0 if e["kind"] in ("lift", "lift_down") else 0.0
+        else : 
+            e_copy["opt_weight"] = e_copy["weight"]
         G_raw.add_edge(e["u"], e["v"], key=e["eid"], **e_copy)
 
     # 2. Plus grande composante fortement connexe (SCC 1)
@@ -89,12 +94,15 @@ def solve_scenario(data, cfg):
     # 3. Plus courts chemins orientés (Dijkstra)
     G_sp = nx.DiGraph()
     for u, v, k, d in G.edges(keys=True, data=True):
-        if not G_sp.has_edge(u, v) or d["weight"] < G_sp[u][v]["weight"]:
-            G_sp.add_edge(u, v, weight=d["weight"], data=d)
+        if not G_sp.has_edge(u, v) or (d["opt_weight"], d["weight"]) < (
+            G_sp[u][v]["opt_weight"],
+            G_sp[u][v]["weight"],
+        ):
+            G_sp.add_edge(u, v, opt_weight=d["opt_weight"], weight=d["weight"], data=d)
 
     all_dist, all_path = {}, {}
     for u in G.nodes():
-        all_dist[u], all_path[u] = nx.single_source_dijkstra(G_sp, u, weight="weight")
+        all_dist[u], all_path[u] = nx.single_source_dijkstra(G_sp, u, weight="opt_weight")
 
     # 4. Déséquilibres delta(v) = d-(v) - d+(v)
     in_deg, out_deg = Counter(), Counter()
@@ -165,7 +173,10 @@ def solve_scenario(data, cfg):
     circuit = list(nx.eulerian_circuit(G_aug, source=start_node, keys=True))
 
     T_req = sum(d["weight"] for *_, d in req_edges)
-    T_extra = match_cost + T_bridge
+    if objective == "min_lifts":
+        T_extra = sum(d["weight"] for _, _, d in G_aug.edges(data=True) if d["extra"])
+    else:
+        T_extra = match_cost + T_bridge
     T_star = T_req + T_extra
 
     edge_passages = Counter(d["eid"] for _, _, d in G_aug.edges(data=True))

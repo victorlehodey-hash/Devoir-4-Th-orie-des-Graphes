@@ -27,6 +27,7 @@ BASE_PARAMS = {
     "speed_factor": 1.0,
     "min_req_named_m": 120,
     "min_req_unnamed_m": 300,
+    "objective": "time",
 }
 
 SCENARIOS_CONFIG = [
@@ -103,6 +104,13 @@ SCENARIOS_CONFIG = [
         "label": "Seuil large : pistes longues seules (250 m / 500 m)",
         "min_req_named_m": 250,
         "min_req_unnamed_m": 500,
+    },
+    {
+        **BASE_PARAMS,
+        "id": "min_remontees",
+        "group": "Métier",
+        "label": "Nombre minimal de remontées (poids 1 rem. / 0 piste)",
+        "objective": "min_lifts",
     },
 ]
 
