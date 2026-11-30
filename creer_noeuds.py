@@ -8,16 +8,20 @@ from pathlib import Path
 
 import networkx as nx
 
+from export_html import export_html_graph
+
 # ============================================================
 # PARAMÈTRES PAR DÉFAUT DE CONSTRUCTION DU GRAPHE
 # ============================================================
-HTML_IN = Path("plan_des_pistes_4vallees_clean_2.html")
-if not HTML_IN.exists():
-    HTML_IN = Path("plan_des_pistes_4vallees_clean.html")
+BASE_DIR = Path(__file__).resolve().parent
 
-GRAPH_JSON_OUT = Path("graphe_4vallees.json")
-HTML_GRAPH_OUT = Path("plan_4vallees_graphe.html")
-ALT_CACHE_FILE = Path("altitudes_cache.json")
+HTML_IN = BASE_DIR / "plan_des_pistes_4vallees_clean_2.html"
+if not HTML_IN.exists():
+    HTML_IN = BASE_DIR / "plan_des_pistes_4vallees_clean.html"
+
+GRAPH_JSON_OUT = BASE_DIR / "graphe_4vallees.json"
+HTML_GRAPH_OUT = BASE_DIR / "plan_4vallees_graphe.html"
+ALT_CACHE_FILE = BASE_DIR / "altitudes_cache.json"
 
 HUB_RADIUS_M = 135          # Fusion des gares de remontées
 JUNCTION_RADIUS_M = 45      # Fusion des jonctions de pistes seules
@@ -26,7 +30,7 @@ WARN_SNAP_M = 70            # Seuil d'alerte console pour les longs raccords
 
 MIN_REQ_NAMED_M = 120       # Longueur totale piste nommée < 120 m -> optionnelle
 MIN_REQ_UNNAMED_M = 300     # Longueur totale piste sans nom < 300 m -> optionnelle
-WAIT_LIFT_MIN = 3.0         # Temps d'attente de base (modulable dans solveur.py)
+WAIT_LIFT_MIN = 3.0         # Temps d'attente de base (modulable dans scenarios.py)
 
 USE_SWISSTOPO_ALTITUDE = True   # True : interroge swissALTI3D (avec cache local)
 SWISSTOPO_WORKERS = 8           # Requêtes parallèles vers api3.geo.admin.ch
@@ -685,171 +689,6 @@ def build_graph(
 
     return data
 
-
-def export_html_graph(data, out_path):
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    html_tpl = """<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Graphe orienté – 4 Vallées</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>
-body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0e1b2c;background:#f7f9fb}
-.wrap{max-width:1200px;margin:0 auto;padding:18px 14px}
-h2{margin:0 0 10px;font-size:24px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px}
-.kpi{background:#fff;border:1px solid #dce3ec;border-radius:12px;padding:10px 14px}
-.kpi .lbl{font-size:11.5px;color:#526277;text-transform:uppercase;letter-spacing:.03em}
-.kpi .val{font-size:19px;font-weight:700;margin-top:2px}
-.kpi .sub{font-size:12px;color:#64748b;margin-top:2px}
-.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:10px 0 12px}
-.bar label{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #dce3ec;padding:6px 12px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px}
-#map{height:680px;border-radius:16px;border:1px solid #dce3ec}
-#info{margin-top:8px;min-height:24px;font-weight:600}
-.arrow-icon{pointer-events:none}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <h2>Graphe orienté des 4 Vallées (barycentres, 3D &amp; sens)</h2>
-  <div class="kpis" id="kpis"></div>
-  <div class="bar">
-    <label><input type="checkbox" id="chkNodes" checked> Nœuds</label>
-    <label><input type="checkbox" id="chkArrows" checked> Sens (flèches)</label>
-    <label><input type="checkbox" id="chkOpt" checked> Jonctions optionnelles</label>
-    <label><input type="checkbox" id="chkOnlyScc1"> Uniquement SCC 1</label>
-  </div>
-  <div id="map"></div>
-  <div id="info">Survolez un arc ou un nœud pour voir ses détails (longueur 3D, dénivelé, temps).</div>
-</div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-const DATA = __PAYLOAD__;
-const NODE_BY_ID = Object.fromEntries(DATA.nodes.map(n => [n.id, n]));
-const COLS = {blue:'#1f5fd6', novice:'#22c55e', red:'#dc2626', black:'#111827', freeride:'#eab308', unknown:'#64748b'};
-
-const gris = L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg',{maxZoom:17,attribution:'© swisstopo'});
-const couleur = L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg',{maxZoom:17,attribution:'© swisstopo'});
-const map = L.map('map',{layers:[gris],preferCanvas:true});
-L.control.layers({'Swisstopo gris':gris,'Swisstopo couleur':couleur},null,{collapsed:true}).addTo(map);
-L.control.scale({imperial:false}).addTo(map);
-
-const info = document.getElementById('info');
-const kpis = document.getElementById('kpis');
-const layerEdges = L.layerGroup().addTo(map);
-const layerArrows = L.layerGroup().addTo(map);
-const layerNodes = L.layerGroup().addTo(map);
-
-function arrowAtMidpoint(pts, color) {
-  const mid = Math.floor((pts.length - 1) / 2);
-  const a = pts[mid], b = pts[mid + 1];
-  const lat = (a[0] + b[0]) / 2, lon = (a[1] + b[1]) / 2;
-  const dy = (b[0] - a[0]), dx = (b[1] - a[1]) * Math.cos(lat * Math.PI / 180);
-  const angle = Math.atan2(dx, dy) * 180 / Math.PI;
-  const svg = `<svg width="13" height="13" viewBox="-7 -7 14 14" style="transform:rotate(${angle.toFixed(1)}deg)"><polygon points="0,-6 4.5,5 0,2.5 -4.5,5" fill="${color}" stroke="#fff" stroke-width="0.9"/></svg>`;
-  return L.marker([lat, lon], {icon: L.divIcon({className:'arrow-icon',html:svg,iconSize:[13,13],iconAnchor:[6.5,6.5]}), interactive:false});
-}
-
-function render() {
-  layerEdges.clearLayers(); layerArrows.clearLayers(); layerNodes.clearLayers();
-  const showNodes = document.getElementById('chkNodes').checked;
-  const showArrows = document.getElementById('chkArrows').checked;
-  const showOpt = document.getElementById('chkOpt').checked;
-  const onlyScc1 = document.getElementById('chkOnlyScc1').checked;
-
-  let m3dPistes = 0, m2dPistes = 0, m3dReq = 0, m3dOpt = 0;
-  let mLifts = 0, nLifts = 0, nSegs = 0;
-  const pisteIds = new Set();
-
-  DATA.edges.forEach(e => {
-    if (e.kind === 'lift_down') return;
-    const nu = NODE_BY_ID[e.u], nv = NODE_BY_ID[e.v];
-    if (!nu || !nv) return;
-    if (onlyScc1 && (nu.scc !== 1 || nv.scc !== 1)) return;
-    if (e.kind === 'piste' && !e.required && !showOpt) return;
-
-    if (e.kind === 'piste') {
-      const l3d = e.length_3d_m ?? e.length_m;
-      m3dPistes += l3d;
-      m2dPistes += e.length_m;
-      if (e.required) m3dReq += l3d; else m3dOpt += l3d;
-      pisteIds.add(e.piste_id || e.name);
-      nSegs++;
-    } else if (e.kind === 'lift') {
-      mLifts += e.length_m;
-      nLifts++;
-    }
-
-    const color = e.kind === 'piste' ? (COLS[e.cat] || '#64748b') : (e.kind === 'link' ? '#9333ea' : '#0f172a');
-    const dash = e.kind === 'piste' ? (e.required ? null : '4 5') : '6 6';
-    const weight = e.kind === 'piste' ? (e.required ? 3.2 : 2) : 2.5;
-    const line = L.polyline(e.p, {color, weight, dashArray: dash, opacity: 0.9}).addTo(layerEdges);
-    const dropTxt = (e.elev_drop_m !== null && e.elev_drop_m !== undefined) ? ` · Δz ${e.elev_drop_m} m` : '';
-    line.bindTooltip(`<b>${e.name}</b> (${e.cat})<br>${e.length_3d_m} m (3D)${dropTxt} · ${e.weight} min · ${e.required ? 'Obligatoire' : 'Optionnel'}`, {sticky:true});
-    line.on('mouseover', () => info.textContent = `${e.name} (${e.u} → ${e.v}) : ${e.length_3d_m} m${dropTxt} · ${e.weight} min`);
-    if (showArrows) arrowAtMidpoint(e.p, color).addTo(layerArrows);
-  });
-
-  let nNodesVis = 0;
-  DATA.nodes.forEach(n => {
-    if (onlyScc1 && n.scc !== 1) return;
-    nNodesVis++;
-    if (!showNodes) return;
-    const isStart = n.id === DATA.start_node;
-    const m = L.circleMarker([n.lat, n.lon], {
-      radius: isStart ? 8 : (n.is_hub ? 5.5 : 3.5),
-      color: '#0e1b2c',
-      weight: isStart ? 2.5 : 1.4,
-      fillColor: isStart ? '#ff7a1a' : (n.scc === 1 ? '#ffffff' : '#ef4444'),
-      fillOpacity: 1
-    }).addTo(layerNodes);
-    m.bindTooltip(`<b>Nœud ${n.id} : ${n.label}</b><br>SCC ${n.scc} · in:${n.in_deg} / out:${n.out_deg}${n.is_hub ? ' · Hub' : ''}`);
-  });
-
-  kpis.innerHTML = `
-    <div class="kpi">
-      <div class="lbl">Longueur pistes affichées (3D)</div>
-      <div class="val">${(m3dPistes / 1000).toFixed(1)} km</div>
-      <div class="sub">2D : ${(m2dPistes / 1000).toFixed(1)} km</div>
-    </div>
-    <div class="kpi">
-      <div class="lbl">Obligatoires / Optionnelles</div>
-      <div class="val">${(m3dReq / 1000).toFixed(1)} / ${(m3dOpt / 1000).toFixed(1)} km</div>
-      <div class="sub">${pisteIds.size} pistes uniques (${nSegs} arcs)</div>
-    </div>
-    <div class="kpi">
-      <div class="lbl">Remontées mécaniques</div>
-      <div class="val">${(mLifts / 1000).toFixed(1)} km</div>
-      <div class="sub">${nLifts} installations</div>
-    </div>
-    <div class="kpi">
-      <div class="lbl">Nœuds du graphe</div>
-      <div class="val">${nNodesVis} nœuds</div>
-      <div class="sub">${onlyScc1 ? 'Composante SCC 1' : 'Graphe complet'}</div>
-    </div>
-  `;
-}
-
-['chkNodes','chkArrows','chkOpt','chkOnlyScc1'].forEach(id => document.getElementById(id).addEventListener('change', render));
-render();
-
-const bounds = L.latLngBounds(DATA.nodes.map(n => [n.lat, n.lon]));
-map.fitBounds(bounds, {padding: [20, 20]});
-map.setMinZoom(map.getZoom());
-const zone = bounds.pad(0.08);
-map.setMaxBounds(zone);
-map.options.maxBoundsViscosity = 1;
-gris.options.bounds = zone;
-couleur.options.bounds = zone;
-</script>
-</body>
-</html>"""
-    out_path.write_text(html_tpl.replace("__PAYLOAD__", payload), encoding="utf-8")    
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    html_tpl = """<!DOCTYPE html>
-"""
 
 if __name__ == "__main__":
     build_graph()
