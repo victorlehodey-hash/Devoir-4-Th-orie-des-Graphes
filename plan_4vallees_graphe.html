@@ -8,7 +8,12 @@
 <style>
 body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0e1b2c;background:#f7f9fb}
 .wrap{max-width:1200px;margin:0 auto;padding:18px 14px}
-h2{margin:0 0 8px;font-size:24px}
+h2{margin:0 0 10px;font-size:24px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid #dce3ec;border-radius:12px;padding:10px 14px}
+.kpi .lbl{font-size:11.5px;color:#526277;text-transform:uppercase;letter-spacing:.03em}
+.kpi .val{font-size:19px;font-weight:700;margin-top:2px}
+.kpi .sub{font-size:12px;color:#64748b;margin-top:2px}
 .bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:10px 0 12px}
 .bar label{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #dce3ec;padding:6px 12px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px}
 #map{height:680px;border-radius:16px;border:1px solid #dce3ec}
@@ -19,6 +24,7 @@ h2{margin:0 0 8px;font-size:24px}
 <body>
 <div class="wrap">
   <h2>Graphe orienté des 4 Vallées (barycentres, 3D &amp; sens)</h2>
+  <div class="kpis" id="kpis"></div>
   <div class="bar">
     <label><input type="checkbox" id="chkNodes" checked> Nœuds</label>
     <label><input type="checkbox" id="chkArrows" checked> Sens (flèches)</label>
@@ -41,6 +47,7 @@ L.control.layers({'Swisstopo gris':gris,'Swisstopo couleur':couleur},null,{colla
 L.control.scale({imperial:false}).addTo(map);
 
 const info = document.getElementById('info');
+const kpis = document.getElementById('kpis');
 const layerEdges = L.layerGroup().addTo(map);
 const layerArrows = L.layerGroup().addTo(map);
 const layerNodes = L.layerGroup().addTo(map);
@@ -62,12 +69,28 @@ function render() {
   const showOpt = document.getElementById('chkOpt').checked;
   const onlyScc1 = document.getElementById('chkOnlyScc1').checked;
 
+  let m3dPistes = 0, m2dPistes = 0, m3dReq = 0, m3dOpt = 0;
+  let mLifts = 0, nLifts = 0, nSegs = 0;
+  const pisteIds = new Set();
+
   DATA.edges.forEach(e => {
     if (e.kind === 'lift_down') return;
     const nu = NODE_BY_ID[e.u], nv = NODE_BY_ID[e.v];
     if (!nu || !nv) return;
     if (onlyScc1 && (nu.scc !== 1 || nv.scc !== 1)) return;
     if (e.kind === 'piste' && !e.required && !showOpt) return;
+
+    if (e.kind === 'piste') {
+      const l3d = e.length_3d_m ?? e.length_m;
+      m3dPistes += l3d;
+      m2dPistes += e.length_m;
+      if (e.required) m3dReq += l3d; else m3dOpt += l3d;
+      pisteIds.add(e.piste_id || e.name);
+      nSegs++;
+    } else if (e.kind === 'lift') {
+      mLifts += e.length_m;
+      nLifts++;
+    }
 
     const color = e.kind === 'piste' ? (COLS[e.cat] || '#64748b') : (e.kind === 'link' ? '#9333ea' : '#0f172a');
     const dash = e.kind === 'piste' ? (e.required ? null : '4 5') : '6 6';
@@ -79,20 +102,44 @@ function render() {
     if (showArrows) arrowAtMidpoint(e.p, color).addTo(layerArrows);
   });
 
-  if (showNodes) {
-    DATA.nodes.forEach(n => {
-      if (onlyScc1 && n.scc !== 1) return;
-      const isStart = n.id === DATA.start_node;
-      const m = L.circleMarker([n.lat, n.lon], {
-        radius: isStart ? 8 : (n.is_hub ? 5.5 : 3.5),
-        color: '#0e1b2c',
-        weight: isStart ? 2.5 : 1.4,
-        fillColor: isStart ? '#ff7a1a' : (n.scc === 1 ? '#ffffff' : '#ef4444'),
-        fillOpacity: 1
-      }).addTo(layerNodes);
-      m.bindTooltip(`<b>Nœud ${n.id} : ${n.label}</b><br>SCC ${n.scc} · in:${n.in_deg} / out:${n.out_deg}${n.is_hub ? ' · Hub' : ''}`);
-    });
-  }
+  let nNodesVis = 0;
+  DATA.nodes.forEach(n => {
+    if (onlyScc1 && n.scc !== 1) return;
+    nNodesVis++;
+    if (!showNodes) return;
+    const isStart = n.id === DATA.start_node;
+    const m = L.circleMarker([n.lat, n.lon], {
+      radius: isStart ? 8 : (n.is_hub ? 5.5 : 3.5),
+      color: '#0e1b2c',
+      weight: isStart ? 2.5 : 1.4,
+      fillColor: isStart ? '#ff7a1a' : (n.scc === 1 ? '#ffffff' : '#ef4444'),
+      fillOpacity: 1
+    }).addTo(layerNodes);
+    m.bindTooltip(`<b>Nœud ${n.id} : ${n.label}</b><br>SCC ${n.scc} · in:${n.in_deg} / out:${n.out_deg}${n.is_hub ? ' · Hub' : ''}`);
+  });
+
+  kpis.innerHTML = `
+    <div class="kpi">
+      <div class="lbl">Longueur pistes affichées (3D)</div>
+      <div class="val">${(m3dPistes / 1000).toFixed(1)} km</div>
+      <div class="sub">2D : ${(m2dPistes / 1000).toFixed(1)} km</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Obligatoires / Optionnelles</div>
+      <div class="val">${(m3dReq / 1000).toFixed(1)} / ${(m3dOpt / 1000).toFixed(1)} km</div>
+      <div class="sub">${pisteIds.size} pistes uniques (${nSegs} arcs)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Remontées mécaniques</div>
+      <div class="val">${(mLifts / 1000).toFixed(1)} km</div>
+      <div class="sub">${nLifts} installations</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Nœuds du graphe</div>
+      <div class="val">${nNodesVis} nœuds</div>
+      <div class="sub">${onlyScc1 ? 'Composante SCC 1' : 'Graphe complet'}</div>
+    </div>
+  `;
 }
 
 ['chkNodes','chkArrows','chkOpt','chkOnlyScc1'].forEach(id => document.getElementById(id).addEventListener('change', render));
