@@ -14,7 +14,8 @@ GRAPH_JSON_IN = BASE_DIR / "graphe_4vallees.json"
 SOLUTION_JSON_OUT = BASE_DIR / "parcours_optimal_4vallees.json"
 HTML_SOL_OUT = BASE_DIR / "parcours_optimal_4vallees.html"
 
-RUN_ROBUSTNESS_TESTS = True  # Mettre False pour sauter les tests topologiques
+RUN_ROBUSTNESS_TESTS = True
+INCLUDE_EXTRA_SCENARIOS = True  # Ajoute l'objectif lexicographique + pistes nommées seules
 
 # ============================================================
 # 1. SCÉNARIOS INTERACTIFS (MÉTIER + PROFIL SKIEUR + SEUILS)
@@ -105,6 +106,7 @@ SCENARIOS_CONFIG = [
         "min_req_named_m": 250,
         "min_req_unnamed_m": 500,
     },
+    # --- Variante d'objectif (Tableau 1) ---
     {
         **BASE_PARAMS,
         "id": "min_remontees",
@@ -113,6 +115,25 @@ SCENARIOS_CONFIG = [
         "objective": "min_lifts",
     },
 ]
+
+if INCLUDE_EXTRA_SCENARIOS:
+    SCENARIOS_CONFIG.extend([
+        {
+            **BASE_PARAMS,
+            "id": "min_remontees_lex",
+            "group": "Métier",
+            "label": "Objectif lexicographique (min. remontées, puis temps)",
+            "objective": "min_lifts_lex",
+        },
+        {
+            **BASE_PARAMS,
+            "id": "pistes_nommees_seules",
+            "group": "Seuil",
+            "label": "Pistes nommées uniquement (sans pistes sans nom OSM)",
+            "min_req_named_m": 120,
+            "min_req_unnamed_m": 10**9,
+        },
+    ])
 
 # ============================================================
 # 2. TESTS DE ROBUSTESSE TOPOLOGIQUE & 2D/3D (POUR LE RAPPORT)
@@ -162,12 +183,11 @@ ROBUSTNESS_CONFIGS = [
 
 
 def run_robustness_suite(ref_T_star_min):
-    """Teste la sensibilité aux paramètres topologiques (rayons de fusion & 2D vs 3D)."""
     if not RUN_ROBUSTNESS_TESTS or creer_noeuds is None:
         return []
 
     rows = []
-    print("\n=== TESTS DE ROBUSTESSE TOPOLOGIQUE & 2D/3D ===")
+    print("\n=== 2. TESTS DE ROBUSTESSE TOPOLOGIQUE & 2D/3D ===")
     for rcfg in ROBUSTNESS_CONFIGS:
         g_data = creer_noeuds.build_graph(
             hub_radius_m=rcfg["hub_radius_m"],
@@ -190,14 +210,89 @@ def run_robustness_suite(ref_T_star_min):
             "T_star": res["T_star_fmt"],
             "ratio": res["ratio"],
             "total_lifts_taken": res["total_lifts_taken"],
-            "delta_fmt": "Référence" if rcfg["id"] == "ref_135_45_3d" else f"{fmt_delta(diff)} ({pct:+.1f}%)",
+            "delta_fmt": "Référence"
+            if rcfg["id"] == "ref_135_45_3d"
+            else f"{fmt_delta(diff)} ({pct:+.1f}%)",
         }
         rows.append(row)
         print(
-            f"  - {rcfg['id']:16s} | SCC1: {row['n_nodes_scc1']:3d} nœuds | {row['n_pistes_req']:3d} pistes ({row['km_req']:5.1f} km) "
-            f"| T* = {row['T_star']:7s} | {row['delta_fmt']}"
+            f"  - {rcfg['id']:16s} | SCC1: {row['n_nodes_scc1']:3d} nœuds | "
+            f"{row['n_pistes_req']:3d} pistes ({row['km_req']:5.1f} km) | "
+            f"T* = {row['T_star']:7s} | {row['delta_fmt']}"
         )
     return rows
+
+
+def print_audit_diagnostics(results):
+    by_id = {r["id"]: r for r in results}
+    r0 = by_id["complet_3m"]
+
+    print(f"\n=== 3. AUDIT DÉTAILLÉ DE LA RÉFÉRENCE : {r0['label']} ===")
+    print(
+        f"Départ / Arrivée : Nœud {r0['start_node']} ({r0['start_label']}) · "
+        f"{r0['n_steps']} étapes · {r0['km_total_ski']} km skiés au total"
+    )
+    print(
+        f"Remontées prises : {r0['total_lifts_taken']} au total "
+        f"({r0['n_lifts_up']} montées + {r0['n_lifts_down']} descente(s) en cabine, "
+        f"sur {r0['n_distinct_lifts']} installations distinctes)"
+    )
+    print(
+        f"Écart à l'optimum : {r0['gap_deg_pct']:.2f}% (borne degrés = {r0['lb_deg']} min) "
+        f"-> {r0['gap_cert_pct']:.2f}% (borne certifiée avec ponts = {r0['lb_cert']} min)"
+    )
+    if r0["forced_bridges"]:
+        print("Ponts / isthmes obligatoires détectés (nx.bridges) :")
+        for fb in r0["forced_bridges"]:
+            print(
+                f"  * {fb['u_label']} <-> {fb['v_label']} "
+                f"via [{fb['arc_uv']} / {fb['arc_vu']}] : +{fb['bonus']} {fb['unit']}"
+            )
+
+    tb = r0["time_breakdown"]
+    print(
+        f"Budget temps : pistes obligatoires {tb['pistes_req_pct']}% · "
+        f"pistes refaites {tb['pistes_transit_pct']}% · "
+        f"remontées (trajet) {tb['remontees_trajet_pct']}% · "
+        f"attente {tb['remontees_attente_pct']}% · "
+        f"navette & pistes opt. {tb['navette_et_opt_pct']}%"
+    )
+
+    print("\n--- Descentes en cabine réellement utilisées (vérification Bruson) ---")
+    for sid in ("complet_3m", "sans_freeride_3m"):
+        if sid in by_id:
+            cab = by_id[sid]["downhill_cabins_used"]
+            desc = (
+                ", ".join(
+                    f"{c['name']} : {c['passages']}× ({c['from_label']} -> {c['to_label']}, {c['weight_min']} min)"
+                    for c in cab
+                )
+                if cab
+                else "Aucune"
+            )
+            print(f"  [{sid:18s}] {desc}")
+
+    print("\n--- Top 8 pistes empruntées en transit (VRAI comptage vs ancien cumul de tronçons) ---")
+    for d in r0["top_extra_pistes_detail"]:
+        print(
+            f"  - {d['name']:28s} : max +{d['max_extra_arc']} passage(s) en transit sur un tronçon "
+            f"(total max {d['max_total_arc']}×) | ~{d['equiv_full_runs']} desc. équiv. "
+            f"({d['extra_km']} km, {d['extra_min']} min) "
+            f"[ancien cumul sur {d['n_base_segs']} tronçons = +{d['old_segment_sum']}]"
+        )
+
+    if "sans_navette_savoleyres" in by_id:
+        alt = by_id["sans_navette_savoleyres"]["savoleyres_alt_path"]
+        if alt:
+            tot_alt = round(sum(step["weight"] for step in alt), 1)
+            print(
+                f"\n--- Chemin emprunté entre Carrefour et Les Esserts SANS la navette (coût = {tot_alt} min) ---"
+            )
+            for step in alt:
+                print(
+                    f"  -> [{step['kind']:9s}] {step['name']:28s} : "
+                    f"{step['u_label']} -> {step['v_label']} ({step['weight']} min)"
+                )
 
 
 def main():
@@ -205,27 +300,23 @@ def main():
     results = []
 
     print("=== 1. COMPARAISON DES SCÉNARIOS (MÉTIER / SKIEUR / SEUILS) ===")
+    ref_min = None
     for cfg in SCENARIOS_CONFIG:
         res = solve_scenario(data, cfg)
+        if ref_min is None:
+            ref_min = res["T_star_min"]
+        delta_str = "   Réf. " if res["id"] == "complet_3m" else fmt_delta(res["T_star_min"] - ref_min)
         results.append(res)
         print(
-            f"  [{res['group']:6s}] {res['id']:24s} | T* = {res['T_star_fmt']:7s} "
-            f"(ski {res['T_req_fmt']:7s} + extra {res['T_extra_fmt']:7s}, {res['ratio']:.2f}x) "
-            f"| {res['n_pistes_req']:3d} pistes ({res['km_req']:5.1f} km) | {res['total_lifts_taken']:3d} rem."
+            f"  [{res['group']:6s}] {res['id']:23s} | T* = {res['T_star_fmt']:7s} ({delta_str:8s}) "
+            f"| ski {res['T_req_fmt']:7s} ({res['ratio']:.2f}x) "
+            f"| {res['total_lifts_taken']:3d} rem. ({res['n_lifts_down']}↓) "
+            f"| {res['n_pistes_req']:3d} pistes ({res['km_req']:5.1f} km) "
+            f"| écart: {res['gap_deg_pct']:.1f}% (ponts: {res['gap_cert_pct']:.1f}%)"
         )
 
     robustness_rows = run_robustness_suite(results[0]["T_star_min"])
-
-    r0 = results[0]
-    print(f"\n=== DÉTAIL RÉFÉRENCE : {r0['label']} ===")
-    print(f"Départ / Arrivée : Nœud {r0['start_node']} ({r0['start_label']}) · {r0['n_steps']} étapes")
-    print(f"Bruson : {'OUI' if r0['has_bruson'] else 'NON'} | Savoleyres : {'OUI' if r0['has_savoleyres'] else 'NON'}")
-    print("\nTop 8 remontées les plus empruntées :")
-    for name, cnt in r0["top_lifts"]:
-        print(f"  - {name:35s} : {cnt} ×")
-    print("\nTop 8 pistes/jonctions refaites en transit :")
-    for name, cnt in r0["top_extra_pistes"]:
-        print(f"  - {name:35s} : +{cnt} passages")
+    print_audit_diagnostics(results)
 
     SOLUTION_JSON_OUT.write_text(
         json.dumps({"scenarios": results, "robustness": robustness_rows}, ensure_ascii=False, indent=2),

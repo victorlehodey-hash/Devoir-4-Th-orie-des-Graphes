@@ -33,6 +33,7 @@ MIN_REQ_UNNAMED_M = 300     # Longueur totale piste sans nom < 300 m -> optionne
 WAIT_LIFT_MIN = 3.0         # Temps d'attente de base (modulable dans scenarios.py)
 
 USE_SWISSTOPO_ALTITUDE = True   # True : interroge swissALTI3D (avec cache local)
+USE_REAL_LIFT_TIMES = True      # True : durées officielles & longueur câble 3D
 SWISSTOPO_WORKERS = 8           # Requêtes parallèles vers api3.geo.admin.ch
 AUTO_REVERSE_THRESHOLD_M = 5.0  # Retourne une piste OSM si z_début < z_fin - 5 m
 
@@ -47,12 +48,43 @@ SPEED_KMH = {
     "unknown": 20.0,
 }
 
-LIFT_SPEED_MS = {
+# Vitesses forfaitaires historiques (utilisées uniquement si use_real_lift_times=False)
+LEGACY_LIFT_SPEED_MS = {
     "Téléphérique": 8.0,
     "Télécabine": 5.5,
     "Télésiège": 4.5,
     "Téléski": 3.0,
 }
+
+# Durées réelles hors attente (en minutes) issues des fiches techniques officielles
+VERIFIED_LIFT_RIDE_MIN = {
+    ("Funispace", "Téléphérique"): 4.83,                   # Funitel 30p, 1561 m, 6 m/s (4:50)
+    ("Tortin - Col des Gentianes", "Téléphérique"): 6.17,  # TPH 115p, 3328 m, 10 m/s (6:10)
+    ("Jumbo", "Téléphérique"): 5.00,                       # TPH 150p, 2505 m, 10 m/s (5:00)
+    ("Mont-Fort", "Téléphérique"): 4.20,                   # TPH 45p, 1425 m, 8 m/s (4,2 min)
+    ("Mont-Gelé", "Téléphérique"): 1.67,                   # TPH 45p (2017), 871 m, 10 m/s (1:40)
+    ("Châble - Verbier", "Télécabine"): 7.58,              # TC4 (2001), 2336 m, 5 m/s (7:35)
+    ("Médran 4", "Télécabine"): 4.33,                      # Barnes Line TC10 (2021), 1431 m, 6 m/s (4:20)
+    ("Médran 2", "Télécabine"): 5.80,                      # TC4 (2001), 1650 m, 5 m/s
+    ("Les Esserts-Les Planards", "Télécabine"): 3.80,      # TC10 (2026), 1265 m, 6 m/s (3:48)
+    ("TMX Savoleyres", "Télésiège"): 5.48,                 # Télémixte Planards-Savoleyres (2025), 1440 m (5:29)
+    ("Prarion-Plan-du-Fou", "Télécabine"): 5.00,           # TC8 (2019), 1610 m, 6 m/s (5:00)
+    ("TSCD6/10 Prarion Telemixt", "Télésiège"): 4.33,      # Télémixte Prarion-Tracouet (2024), 1443 m (4:20)
+    ("Piste de l'Ours", "Télécabine"): 6.00,               # TC10 Mayens de l'Ours (2016), 1988 m, 6 m/s (6:00)
+    ("Siviez", "Télécabine"): 5.67,                        # TC8 Novelly, 6 m/s (5:40)
+    ("Pasay", "Télésiège"): 5.00,                          # TSD6 Moay Pasay (2022), 1485 m, 6 m/s (5:00)
+    ("Lac des Vaux 1", "Télésiège"): 2.17,                 # TSD4 (1999), 599 m, 5 m/s (2:10)
+    ("Les Masses", "Télésiège"): 4.33,                     # TSD4 (2013), 1190 m, 5 m/s (4:20)
+    ("La Matze", "Télésiège"): 3.17,                       # Télémixte 6/10p (2023), 876 m, 5 m/s (3:10)
+    ("Trabanta", "Télésiège"): 6.83,                       # TSD4, 4 m/s (6:50)
+    ("Taillay", "Télésiège"): 6.50,                        # TSD4, 4 m/s (6:30)
+    ("Tournelle", "Télésiège"): 7.50,                      # TSF2 pinces fixes (1997), 811 m, 2 m/s (7:30)
+    ("Gentianes", "Téléski"): 3.83,                        # TK (2007), 2 m/s (3:50)
+}
+
+# Seuls télésièges à pinces fixes restants (2,0 m/s) et anciennes télécabines à 5,0 m/s
+FIXED_GRIP_CHAIRLIFTS = {"Tournelle", "Les Etablons"}
+SLOWER_5MS_GONDOLAS = {"Tracouet", "Châble - Verbier", "Médran 2"}
 
 PISTE_ALIASES = {
     "Chassoure-Tortin": "Chassoure - Tortin",
@@ -82,7 +114,7 @@ HUB_NAMES = {
 
 
 # ============================================================
-# GÉOMÉTRIE & ALTITUDES SWISSTOPO
+# GÉOMÉTRIE, DURÉES DES REMONTÉES & ALTITUDES SWISSTOPO
 # ============================================================
 def haversine_m(p1, p2):
     R = 6371000.0
@@ -101,6 +133,44 @@ def poly_len_2d(pts):
 
 def pt_key(p):
     return (round(p[0], 5), round(p[1], 5))
+
+
+def compute_lift_ride_min(lf, use_real_lift_times=True):
+    """Calcule la durée réelle de montée (hors file d'attente) et la longueur 3D du câble."""
+    l2d = float(lf.get("l_m") or poly_len_2d(lf["p"]))
+    rise = float(lf.get("r_m") or 0.0)
+    l_cable = round(math.hypot(l2d, rise))
+
+    if not use_real_lift_times:
+        sp = LEGACY_LIFT_SPEED_MS.get(lf["t"], 4.0)
+        return round((l2d / sp) / 60.0, 2), round(l2d), (round(rise, 1) if rise else None)
+
+    name, ltype = lf["n"], lf["t"]
+    # Cas particulier : Chaux Express est coupé en 2 tronçons (758 m et 912 m) pour 6:40 au total
+    if name == "Chaux Express":
+        ride = 3.02 if l2d < 835 else 3.65
+        return ride, l_cable, round(rise, 1)
+
+    if (name, ltype) in VERIFIED_LIFT_RIDE_MIN:
+        return VERIFIED_LIFT_RIDE_MIN[(name, ltype)], l_cable, round(rise, 1)
+
+    # Loi mécanique exacte sur longueur inclinée 3D + ralentissement en gare
+    if ltype == "Télésiège":
+        if name in FIXED_GRIP_CHAIRLIFTS:
+            ride = (l_cable / 2.0) / 60.0 + 0.15
+        else:
+            ride = (l_cable / 5.0) / 60.0 + 0.30
+    elif ltype == "Télécabine":
+        v_ms = 5.0 if name in SLOWER_5MS_GONDOLAS else 6.0
+        ride = (l_cable / v_ms) / 60.0 + 0.35
+    elif ltype == "Téléphérique":
+        ride = (l_cable / 9.0) / 60.0 + 0.60
+    elif ltype == "Téléski":
+        ride = (l_cable / 3.2) / 60.0 + 0.15
+    else:
+        ride = (l_cable / 4.5) / 60.0 + 0.25
+
+    return round(ride, 2), l_cable, (round(rise, 1) if rise else None)
 
 
 def snap_polyline(pts, node_u, node_v):
@@ -184,7 +254,6 @@ def _fetch_one_alt(key_str):
 
 
 def fetch_altitudes_for_polylines(polylines, use_swisstopo=True, verbose=True):
-    """Retourne un cache vide si use_swisstopo=False (mode 2D pur)."""
     if not use_swisstopo:
         return {}
 
@@ -312,8 +381,8 @@ def build_hubs_barycenters(lifts, hub_radius_m=HUB_RADIUS_M):
     )
 
     for grp in sorted_groups:
-        lat = round(sum(s["lat"] for s in grp) / len(grp), 6)
-        lon = round(sum(s["lon"] for s in grp) / len(grp), 6)
+        lat = round(sum(s["lat"] for s in grp) / len(g_len := grp), 6)
+        lon = round(sum(s["lon"] for s in g_len) / len(g_len), 6)
         raw_labels = sorted({s["label"] for s in grp})
         chosen = next((HUB_NAMES[rl] for rl in raw_labels if rl in HUB_NAMES), raw_labels[0])
 
@@ -427,6 +496,7 @@ def contract_split_pistes(nodes, edges, verbose=True):
                         "length_m": l2d,
                         "length_3d_m": l3d,
                         "elev_drop_m": drop,
+                        "ride_min": round(e1["ride_min"] + e2["ride_min"], 2),
                         "weight": round(e1["weight"] + e2["weight"], 2),
                         "required": e1["required"] or e2["required"],
                         "p": new_p,
@@ -464,6 +534,7 @@ def build_graph(
     min_req_named_m=MIN_REQ_NAMED_M,
     min_req_unnamed_m=MIN_REQ_UNNAMED_M,
     use_swisstopo_altitude=USE_SWISSTOPO_ALTITUDE,
+    use_real_lift_times=USE_REAL_LIFT_TIMES,
     save_files=True,
     verbose=True,
 ):
@@ -546,21 +617,22 @@ def build_graph(
         v = station_to_node[(idx, "end")]
         if u == v:
             continue
-        speed = LIFT_SPEED_MS.get(lf["t"], 4.0)
-        ride_min = round((lf["l_m"] / speed) / 60.0, 2)
+        ride_min, l_cable, rise_m = compute_lift_ride_min(
+            lf, use_real_lift_times=(use_real_lift_times and use_swisstopo_altitude)
+        )
         t_min = round(ride_min + WAIT_LIFT_MIN, 2)
         p_up = snap_polyline(lf["p"], nodes[u], nodes[v])
         edges.append({
             "u": u, "v": v, "kind": "lift", "name": lf["n"], "cat": lf["t"],
             "piste_id": f"lift|{lf['n']}",
-            "length_m": lf["l_m"], "length_3d_m": lf["l_m"], "elev_drop_m": None,
+            "length_m": lf["l_m"], "length_3d_m": l_cable, "elev_drop_m": rise_m,
             "ride_min": ride_min, "weight": t_min, "required": False, "p": p_up,
         })
         if lf["t"] in ("Télécabine", "Téléphérique"):
             edges.append({
                 "u": v, "v": u, "kind": "lift_down", "name": f"{lf['n']} (descente)", "cat": lf["t"],
                 "piste_id": f"lift_down|{lf['n']}",
-                "length_m": lf["l_m"], "length_3d_m": lf["l_m"], "elev_drop_m": None,
+                "length_m": lf["l_m"], "length_3d_m": l_cable, "elev_drop_m": rise_m,
                 "ride_min": ride_min, "weight": t_min, "required": False, "p": list(reversed(p_up)),
             })
 
@@ -646,6 +718,7 @@ def build_graph(
             "min_req_unnamed_m": min_req_unnamed_m,
             "wait_lift_min": WAIT_LIFT_MIN,
             "use_swisstopo_altitude": use_swisstopo_altitude,
+            "use_real_lift_times": use_real_lift_times,
             "auto_reversed_count": len(auto_reversed),
             "unique_req_pistes_scc1": len(pistes_scc1),
         },

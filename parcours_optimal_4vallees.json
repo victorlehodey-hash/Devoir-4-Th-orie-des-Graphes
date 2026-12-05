@@ -275,18 +275,63 @@
       "n_nodes_scc1": 250,
       "n_pistes_req": 142,
       "km_req": 173.0,
-      "km_total_ski": 258.3,
+      "km_total_ski": 257.8,
       "total_lifts_taken": 132,
+      "n_lifts_up": 131,
+      "n_lifts_down": 1,
+      "n_distinct_lifts": 51,
       "comps_before": 2,
-      "T_bridge_min": 19.3,
+      "T_bridge_min": 21.2,
       "T_req_min": 530.4,
-      "T_extra_min": 1280.4,
-      "T_star_min": 1810.8,
+      "T_extra_min": 1319.7,
+      "T_star_min": 1850.2,
       "T_req_fmt": "8 h 50",
-      "T_extra_fmt": "21 h 20",
-      "T_star_fmt": "30 h 11",
-      "ratio": 3.41,
-      "n_steps": 742,
+      "T_extra_fmt": "22 h 00",
+      "T_star_fmt": "30 h 50",
+      "ratio": 3.49,
+      "n_steps": 738,
+      "lb_deg": 1828.99,
+      "gap_deg_pct": 1.16,
+      "lb_cert": 1850.15,
+      "gap_cert_pct": 0.0,
+      "forced_bridges": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "arc_uv": "Châble - Verbier",
+          "arc_vu": "Châble - Verbier (descente)",
+          "bonus": 21.16,
+          "unit": "min"
+        }
+      ],
+      "bridges_added": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "time_min": 21.16
+        }
+      ],
+      "downhill_cabins_used": [
+        {
+          "name": "Châble - Verbier",
+          "passages": 1,
+          "from_label": "Médran (Verbier)",
+          "to_label": "Bas Châble - Mayens de Bruson",
+          "weight_min": 10.58
+        }
+      ],
+      "time_breakdown": {
+        "pistes_req_pct": 28.7,
+        "pistes_transit_pct": 12.8,
+        "remontees_trajet_pct": 35.7,
+        "remontees_attente_pct": 21.4,
+        "navette_et_opt_pct": 1.4
+      },
+      "savoleyres_alt_path": [],
       "has_bruson": true,
       "has_savoleyres": true,
       "top_lifts": [
@@ -297,10 +342,6 @@
         [
           "Mayentzet",
           7
-        ],
-        [
-          "Funispace",
-          6
         ],
         [
           "Tzoumaz",
@@ -321,41 +362,127 @@
         [
           "Rouge",
           4
+        ],
+        [
+          "Tournelle",
+          4
         ]
       ],
       "top_extra_pistes": [
         [
           "La Chaux",
-          16
-        ],
-        [
-          "Trabanta",
-          16
-        ],
-        [
-          "Mix",
-          12
-        ],
-        [
-          "Lac",
-          10
+          7
         ],
         [
           "Piste Sans Nom 3",
-          10
-        ],
-        [
-          "Les Mayens",
-          8
-        ],
-        [
-          "Grand Tsaï",
-          7
+          5
         ],
         [
           "La Pasay FIS",
-          7
+          5
+        ],
+        [
+          "Trabanta",
+          4
+        ],
+        [
+          "Chemin de Daboné",
+          4
+        ],
+        [
+          "Altiport",
+          4
+        ],
+        [
+          "Mix",
+          4
+        ],
+        [
+          "Piste Sans Nom 43",
+          4
         ]
+      ],
+      "top_extra_pistes_detail": [
+        {
+          "name": "La Chaux",
+          "max_extra_arc": 7,
+          "max_total_arc": 8,
+          "equiv_full_runs": 2.1,
+          "extra_km": 2.49,
+          "extra_min": 6.0,
+          "n_base_segs": 6,
+          "old_segment_sum": 16
+        },
+        {
+          "name": "Piste Sans Nom 3",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 2.6,
+          "extra_km": 4.85,
+          "extra_min": 13.2,
+          "n_base_segs": 4,
+          "old_segment_sum": 10
+        },
+        {
+          "name": "La Pasay FIS",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 1.8,
+          "extra_km": 2.74,
+          "extra_min": 11.4,
+          "n_base_segs": 3,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Trabanta",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 0.8,
+          "extra_km": 2.61,
+          "extra_min": 6.2,
+          "n_base_segs": 14,
+          "old_segment_sum": 16
+        },
+        {
+          "name": "Chemin de Daboné",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.47,
+          "extra_min": 4.7,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        },
+        {
+          "name": "Altiport",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 0.8,
+          "extra_km": 1.84,
+          "extra_min": 4.4,
+          "n_base_segs": 4,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Mix",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 3.0,
+          "extra_km": 1.17,
+          "extra_min": 3.3,
+          "n_base_segs": 3,
+          "old_segment_sum": 9
+        },
+        {
+          "name": "Piste Sans Nom 43",
+          "max_extra_arc": 4,
+          "max_total_arc": 4,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.05,
+          "extra_min": 2.8,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        }
       ],
       "edge_passages": {
         "168": 2,
@@ -418,11 +545,12 @@
         "160": 3,
         "205": 2,
         "276": 4,
-        "14": 6,
+        "14": 3,
         "277": 3,
         "323": 1,
         "150": 2,
-        "275": 8,
+        "275": 5,
+        "1": 3,
         "129": 1,
         "151": 1,
         "317": 1,
@@ -434,16 +562,16 @@
         "383": 2,
         "90": 2,
         "96": 1,
-        "238": 1,
+        "238": 2,
         "241": 1,
         "91": 2,
         "148": 1,
-        "239": 2,
-        "236": 4,
-        "414": 2,
+        "239": 3,
+        "236": 2,
+        "414": 1,
         "45": 2,
         "95": 1,
-        "237": 3,
+        "237": 1,
         "120": 1,
         "369": 2,
         "111": 5,
@@ -463,8 +591,8 @@
         "256": 3,
         "257": 3,
         "408": 1,
-        "66": 1,
         "64": 3,
+        "66": 1,
         "342": 1,
         "315": 1,
         "62": 3,
@@ -632,8 +760,8 @@
         "93": 2,
         "422": 1,
         "321": 2,
-        "242": 3,
-        "119": 1,
+        "242": 4,
+        "119": 2,
         "233": 2,
         "344": 2,
         "345": 3,
@@ -657,8 +785,8 @@
         "320": 2,
         "234": 1,
         "240": 1,
-        "29": 2,
         "30": 1,
+        "29": 2,
         "327": 2,
         "398": 1,
         "433": 1,
@@ -1049,18 +1177,87 @@
       "n_nodes_scc1": 240,
       "n_pistes_req": 127,
       "km_req": 146.0,
-      "km_total_ski": 213.8,
+      "km_total_ski": 213.2,
       "total_lifts_taken": 125,
+      "n_lifts_up": 122,
+      "n_lifts_down": 3,
+      "n_distinct_lifts": 49,
       "comps_before": 2,
-      "T_bridge_min": 40.2,
+      "T_bridge_min": 42.3,
       "T_req_min": 411.9,
-      "T_extra_min": 1162.8,
-      "T_star_min": 1574.7,
+      "T_extra_min": 1197.5,
+      "T_star_min": 1609.3,
       "T_req_fmt": "6 h 52",
-      "T_extra_fmt": "19 h 23",
-      "T_star_fmt": "26 h 15",
-      "ratio": 3.82,
-      "n_steps": 678,
+      "T_extra_fmt": "19 h 57",
+      "T_star_fmt": "26 h 49",
+      "ratio": 3.91,
+      "n_steps": 672,
+      "lb_deg": 1567.02,
+      "gap_deg_pct": 2.7,
+      "lb_cert": 1609.3,
+      "gap_cert_pct": 0.0,
+      "forced_bridges": [
+        {
+          "u": 4,
+          "v": 7,
+          "u_label": "Haut Châble - Mayens de Bruson",
+          "v_label": "Bas Châble - Mayens de Bruson",
+          "arc_uv": "Châble - Mayens de Bruson (descente)",
+          "arc_vu": "Châble - Mayens de Bruson",
+          "bonus": 21.12,
+          "unit": "min"
+        },
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "arc_uv": "Châble - Verbier",
+          "arc_vu": "Châble - Verbier (descente)",
+          "bonus": 21.16,
+          "unit": "min"
+        }
+      ],
+      "bridges_added": [
+        {
+          "u": 4,
+          "v": 17,
+          "u_label": "Haut Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "time_min": 42.28
+        }
+      ],
+      "downhill_cabins_used": [
+        {
+          "name": "Châble - Mayens de Bruson",
+          "passages": 1,
+          "from_label": "Haut Châble - Mayens de Bruson",
+          "to_label": "Bas Châble - Mayens de Bruson",
+          "weight_min": 10.56
+        },
+        {
+          "name": "Tortin - Col des Gentianes",
+          "passages": 1,
+          "from_label": "Bas Mont-Fort",
+          "to_label": "Tortin",
+          "weight_min": 9.17
+        },
+        {
+          "name": "Châble - Verbier",
+          "passages": 1,
+          "from_label": "Médran (Verbier)",
+          "to_label": "Bas Châble - Mayens de Bruson",
+          "weight_min": 10.58
+        }
+      ],
+      "time_breakdown": {
+        "pistes_req_pct": 25.6,
+        "pistes_transit_pct": 11.0,
+        "remontees_trajet_pct": 38.2,
+        "remontees_attente_pct": 23.3,
+        "navette_et_opt_pct": 1.9
+      },
+      "savoleyres_alt_path": [],
       "has_bruson": true,
       "has_savoleyres": true,
       "top_lifts": [
@@ -1099,37 +1296,119 @@
       ],
       "top_extra_pistes": [
         [
-          "Trabanta",
-          16
-        ],
-        [
           "La Chaux",
-          13
-        ],
-        [
-          "Lac",
-          10
-        ],
-        [
-          "Piste Sans Nom 3",
-          9
-        ],
-        [
-          "Mix",
-          8
-        ],
-        [
-          "Grand Tsaï",
-          7
+          6
         ],
         [
           "La Pasay FIS",
-          7
+          5
+        ],
+        [
+          "Piste Sans Nom 3",
+          4
+        ],
+        [
+          "Trabanta",
+          4
         ],
         [
           "Altiport",
-          7
+          4
+        ],
+        [
+          "Piste Sans Nom 43",
+          4
+        ],
+        [
+          "Piste Sans Nom 64",
+          4
+        ],
+        [
+          "Grand Tsaï",
+          3
         ]
+      ],
+      "top_extra_pistes_detail": [
+        {
+          "name": "La Chaux",
+          "max_extra_arc": 6,
+          "max_total_arc": 7,
+          "equiv_full_runs": 1.8,
+          "extra_km": 2.12,
+          "extra_min": 5.1,
+          "n_base_segs": 6,
+          "old_segment_sum": 13
+        },
+        {
+          "name": "La Pasay FIS",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 1.8,
+          "extra_km": 2.74,
+          "extra_min": 11.4,
+          "n_base_segs": 3,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Piste Sans Nom 3",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 2.3,
+          "extra_km": 4.26,
+          "extra_min": 11.6,
+          "n_base_segs": 4,
+          "old_segment_sum": 9
+        },
+        {
+          "name": "Trabanta",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 0.8,
+          "extra_km": 2.61,
+          "extra_min": 6.2,
+          "n_base_segs": 14,
+          "old_segment_sum": 16
+        },
+        {
+          "name": "Altiport",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 0.8,
+          "extra_km": 1.84,
+          "extra_min": 4.4,
+          "n_base_segs": 4,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Piste Sans Nom 43",
+          "max_extra_arc": 4,
+          "max_total_arc": 4,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.05,
+          "extra_min": 2.8,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        },
+        {
+          "name": "Piste Sans Nom 64",
+          "max_extra_arc": 4,
+          "max_total_arc": 4,
+          "equiv_full_runs": 4.0,
+          "extra_km": 0.32,
+          "extra_min": 0.8,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        },
+        {
+          "name": "Grand Tsaï",
+          "max_extra_arc": 3,
+          "max_total_arc": 4,
+          "equiv_full_runs": 0.8,
+          "extra_km": 1.94,
+          "extra_min": 5.3,
+          "n_base_segs": 7,
+          "old_segment_sum": 7
+        }
       ],
       "edge_passages": {
         "168": 2,
@@ -1165,13 +1444,13 @@
         "16": 2,
         "101": 1,
         "7": 2,
+        "470": 2,
         "6": 4,
         "23": 3,
-        "470": 2,
         "157": 1,
         "161": 2,
-        "67": 1,
         "43": 1,
+        "67": 1,
         "162": 1,
         "164": 1,
         "99": 2,
@@ -1191,11 +1470,11 @@
         "205": 2,
         "276": 3,
         "8": 2,
-        "14": 2,
         "277": 2,
         "323": 1,
         "150": 2,
-        "275": 6,
+        "275": 4,
+        "1": 2,
         "129": 1,
         "151": 1,
         "317": 1,
@@ -1209,10 +1488,10 @@
         "91": 2,
         "148": 1,
         "239": 2,
-        "236": 4,
+        "236": 2,
         "414": 1,
         "95": 1,
-        "237": 3,
+        "237": 1,
         "120": 2,
         "111": 3,
         "244": 1,
@@ -1422,9 +1701,9 @@
         "127": 2,
         "294": 1,
         "128": 3,
+        "10": 3,
         "58": 2,
         "63": 1,
-        "10": 3,
         "130": 1,
         "152": 1,
         "131": 2,
@@ -1435,13 +1714,13 @@
         "137": 1,
         "386": 1,
         "376": 2,
-        "440": 2,
         "49": 2,
+        "440": 2,
         "378": 3,
         "379": 4,
         "243": 1,
-        "74": 1,
         "55": 2,
+        "74": 1,
         "191": 1,
         "322": 3,
         "158": 1,
@@ -1784,28 +2063,42 @@
       "n_nodes_scc1": 222,
       "n_pistes_req": 127,
       "km_req": 151.9,
-      "km_total_ski": 226.5,
+      "km_total_ski": 226.0,
       "total_lifts_taken": 112,
+      "n_lifts_up": 112,
+      "n_lifts_down": 0,
+      "n_distinct_lifts": 46,
       "comps_before": 1,
       "T_bridge_min": 0.0,
       "T_req_min": 461.1,
-      "T_extra_min": 1098.6,
-      "T_star_min": 1559.7,
+      "T_extra_min": 1135.9,
+      "T_star_min": 1597.0,
       "T_req_fmt": "7 h 41",
-      "T_extra_fmt": "18 h 19",
-      "T_star_fmt": "26 h 00",
-      "ratio": 3.38,
-      "n_steps": 645,
+      "T_extra_fmt": "18 h 56",
+      "T_star_fmt": "26 h 37",
+      "ratio": 3.46,
+      "n_steps": 641,
+      "lb_deg": 1597.04,
+      "gap_deg_pct": 0.0,
+      "lb_cert": 1597.04,
+      "gap_cert_pct": 0.0,
+      "forced_bridges": [],
+      "bridges_added": [],
+      "downhill_cabins_used": [],
+      "time_breakdown": {
+        "pistes_req_pct": 28.9,
+        "pistes_transit_pct": 12.8,
+        "remontees_trajet_pct": 35.7,
+        "remontees_attente_pct": 21.0,
+        "navette_et_opt_pct": 1.7
+      },
+      "savoleyres_alt_path": [],
       "has_bruson": false,
       "has_savoleyres": true,
       "top_lifts": [
         [
           "Mayentzet",
           7
-        ],
-        [
-          "Funispace",
-          6
         ],
         [
           "Tzoumaz",
@@ -1830,41 +2123,127 @@
         [
           "Greppon Blanc 2",
           4
+        ],
+        [
+          "Muraz",
+          4
         ]
       ],
       "top_extra_pistes": [
         [
           "La Chaux",
-          16
-        ],
-        [
-          "Trabanta",
-          16
-        ],
-        [
-          "Mix",
-          12
-        ],
-        [
-          "Lac",
-          10
+          7
         ],
         [
           "Piste Sans Nom 3",
-          10
+          5
         ],
         [
-          "Les Mayens",
-          8
+          "Trabanta",
+          4
+        ],
+        [
+          "Chemin de Daboné",
+          4
         ],
         [
           "Altiport",
-          7
+          4
         ],
         [
-          "Alpage",
-          7
+          "Mix",
+          4
+        ],
+        [
+          "Piste Sans Nom 43",
+          4
+        ],
+        [
+          "Piste Sans Nom 74",
+          4
         ]
+      ],
+      "top_extra_pistes_detail": [
+        {
+          "name": "La Chaux",
+          "max_extra_arc": 7,
+          "max_total_arc": 8,
+          "equiv_full_runs": 2.1,
+          "extra_km": 2.49,
+          "extra_min": 6.0,
+          "n_base_segs": 6,
+          "old_segment_sum": 16
+        },
+        {
+          "name": "Piste Sans Nom 3",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 2.6,
+          "extra_km": 4.85,
+          "extra_min": 13.2,
+          "n_base_segs": 4,
+          "old_segment_sum": 10
+        },
+        {
+          "name": "Trabanta",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 0.8,
+          "extra_km": 2.61,
+          "extra_min": 6.2,
+          "n_base_segs": 14,
+          "old_segment_sum": 16
+        },
+        {
+          "name": "Chemin de Daboné",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.47,
+          "extra_min": 4.7,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        },
+        {
+          "name": "Altiport",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 0.8,
+          "extra_km": 1.84,
+          "extra_min": 4.4,
+          "n_base_segs": 4,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Mix",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 3.0,
+          "extra_km": 1.17,
+          "extra_min": 3.3,
+          "n_base_segs": 3,
+          "old_segment_sum": 9
+        },
+        {
+          "name": "Piste Sans Nom 43",
+          "max_extra_arc": 4,
+          "max_total_arc": 4,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.05,
+          "extra_min": 2.8,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        },
+        {
+          "name": "Piste Sans Nom 74",
+          "max_extra_arc": 4,
+          "max_total_arc": 4,
+          "equiv_full_runs": 4.0,
+          "extra_km": 0.52,
+          "extra_min": 1.7,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        }
       ],
       "edge_passages": {
         "290": 1,
@@ -1872,9 +2251,9 @@
         "16": 1,
         "101": 1,
         "7": 4,
-        "470": 4,
-        "6": 4,
         "23": 2,
+        "6": 4,
+        "470": 4,
         "157": 1,
         "161": 2,
         "43": 1,
@@ -1897,11 +2276,12 @@
         "160": 3,
         "205": 2,
         "276": 4,
-        "14": 6,
+        "14": 3,
         "277": 3,
         "323": 1,
         "150": 2,
-        "275": 8,
+        "275": 5,
+        "1": 3,
         "129": 1,
         "151": 1,
         "317": 1,
@@ -1913,16 +2293,16 @@
         "383": 2,
         "90": 2,
         "96": 1,
-        "238": 1,
+        "238": 2,
         "241": 1,
         "91": 2,
         "148": 1,
-        "239": 2,
-        "236": 4,
-        "414": 2,
+        "239": 3,
+        "236": 2,
+        "414": 1,
         "45": 2,
         "95": 1,
-        "237": 3,
+        "237": 1,
         "120": 1,
         "369": 2,
         "111": 5,
@@ -2111,8 +2491,8 @@
         "93": 2,
         "422": 1,
         "321": 2,
-        "242": 3,
-        "119": 1,
+        "242": 4,
+        "119": 2,
         "233": 2,
         "344": 2,
         "345": 3,
@@ -2127,8 +2507,8 @@
         "320": 2,
         "234": 1,
         "240": 1,
-        "30": 1,
         "29": 2,
+        "30": 1,
         "327": 2,
         "398": 1,
         "433": 1,
@@ -2517,18 +2897,244 @@
       "n_nodes_scc1": 250,
       "n_pistes_req": 142,
       "km_req": 173.0,
-      "km_total_ski": 282.9,
+      "km_total_ski": 282.6,
       "total_lifts_taken": 135,
+      "n_lifts_up": 134,
+      "n_lifts_down": 1,
+      "n_distinct_lifts": 49,
       "comps_before": 2,
-      "T_bridge_min": 19.3,
+      "T_bridge_min": 21.2,
       "T_req_min": 530.4,
-      "T_extra_min": 1396.4,
-      "T_star_min": 1926.8,
+      "T_extra_min": 1441.6,
+      "T_star_min": 1972.0,
       "T_req_fmt": "8 h 50",
-      "T_extra_fmt": "23 h 16",
-      "T_star_fmt": "32 h 07",
-      "ratio": 3.63,
-      "n_steps": 772,
+      "T_extra_fmt": "24 h 02",
+      "T_star_fmt": "32 h 52",
+      "ratio": 3.72,
+      "n_steps": 774,
+      "lb_deg": 1950.88,
+      "gap_deg_pct": 1.08,
+      "lb_cert": 1972.04,
+      "gap_cert_pct": 0.0,
+      "forced_bridges": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "arc_uv": "Châble - Verbier",
+          "arc_vu": "Châble - Verbier (descente)",
+          "bonus": 21.16,
+          "unit": "min"
+        }
+      ],
+      "bridges_added": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "time_min": 21.16
+        }
+      ],
+      "downhill_cabins_used": [
+        {
+          "name": "Châble - Verbier",
+          "passages": 1,
+          "from_label": "Médran (Verbier)",
+          "to_label": "Bas Châble - Mayens de Bruson",
+          "weight_min": 10.58
+        }
+      ],
+      "time_breakdown": {
+        "pistes_req_pct": 26.9,
+        "pistes_transit_pct": 17.1,
+        "remontees_trajet_pct": 34.9,
+        "remontees_attente_pct": 20.5,
+        "navette_et_opt_pct": 0.6
+      },
+      "savoleyres_alt_path": [
+        {
+          "u": 25,
+          "v": 19,
+          "u_label": "Haut Rouge",
+          "v_label": "Bas Mayentzet",
+          "kind": "piste",
+          "name": "Chemin de Daboné",
+          "weight": 1.18
+        },
+        {
+          "u": 19,
+          "v": 16,
+          "u_label": "Bas Mayentzet",
+          "v_label": "Bas Attelas",
+          "kind": "lift",
+          "name": "Mayentzet",
+          "weight": 8.19
+        },
+        {
+          "u": 16,
+          "v": 20,
+          "u_label": "Bas Attelas",
+          "v_label": "Haut Attelas",
+          "kind": "lift",
+          "name": "Attelas",
+          "weight": 8.12
+        },
+        {
+          "u": 20,
+          "v": 182,
+          "u_label": "Haut Attelas",
+          "v_label": "Jonction 182",
+          "kind": "piste",
+          "name": "Lac",
+          "weight": 0.39
+        },
+        {
+          "u": 182,
+          "v": 99,
+          "u_label": "Jonction 182",
+          "v_label": "Jonction 99",
+          "kind": "piste",
+          "name": "Lac",
+          "weight": 0.25
+        },
+        {
+          "u": 99,
+          "v": 114,
+          "u_label": "Jonction 99",
+          "v_label": "Jonction 114",
+          "kind": "piste",
+          "name": "Lac",
+          "weight": 0.29
+        },
+        {
+          "u": 114,
+          "v": 115,
+          "u_label": "Jonction 114",
+          "v_label": "Jonction 115",
+          "kind": "piste",
+          "name": "Col",
+          "weight": 0.84
+        },
+        {
+          "u": 115,
+          "v": 214,
+          "u_label": "Jonction 115",
+          "v_label": "Jonction 214",
+          "kind": "piste",
+          "name": "Vallon d'Arbi/Col des Mines",
+          "weight": 3.42
+        },
+        {
+          "u": 214,
+          "v": 117,
+          "u_label": "Jonction 214",
+          "v_label": "Jonction 117",
+          "kind": "piste",
+          "name": "Sentier des Lacs",
+          "weight": 5.0
+        },
+        {
+          "u": 117,
+          "v": 102,
+          "u_label": "Jonction 117",
+          "v_label": "Jonction 102",
+          "kind": "piste",
+          "name": "Vallon d'Arbi",
+          "weight": 7.28
+        },
+        {
+          "u": 102,
+          "v": 103,
+          "u_label": "Jonction 102",
+          "v_label": "Jonction 103",
+          "kind": "piste",
+          "name": "Chemin de Chassoure",
+          "weight": 4.37
+        },
+        {
+          "u": 103,
+          "v": 226,
+          "u_label": "Jonction 103",
+          "v_label": "Jonction 226",
+          "kind": "piste",
+          "name": "Vallon d'Arbi",
+          "weight": 5.93
+        },
+        {
+          "u": 226,
+          "v": 45,
+          "u_label": "Jonction 226",
+          "v_label": "Bas Les Etablons",
+          "kind": "piste",
+          "name": "Piste Sans Nom 1",
+          "weight": 2.94
+        },
+        {
+          "u": 45,
+          "v": 47,
+          "u_label": "Bas Les Etablons",
+          "v_label": "Bas Tzoumaz",
+          "kind": "piste",
+          "name": "Piste Sans Nom 3",
+          "weight": 1.61
+        },
+        {
+          "u": 47,
+          "v": 37,
+          "u_label": "Bas Tzoumaz",
+          "v_label": "Savoleyres",
+          "kind": "lift",
+          "name": "Tzoumaz",
+          "weight": 11.1
+        },
+        {
+          "u": 37,
+          "v": 89,
+          "u_label": "Savoleyres",
+          "v_label": "Jonction 89",
+          "kind": "piste",
+          "name": "Altiport",
+          "weight": 0.31
+        },
+        {
+          "u": 89,
+          "v": 38,
+          "u_label": "Jonction 89",
+          "v_label": "Haut Taillay",
+          "kind": "piste",
+          "name": "Altiport",
+          "weight": 1.05
+        },
+        {
+          "u": 38,
+          "v": 212,
+          "u_label": "Haut Taillay",
+          "v_label": "Jonction 212",
+          "kind": "piste",
+          "name": "Piste Sans Nom 29",
+          "weight": 0.86
+        },
+        {
+          "u": 212,
+          "v": 33,
+          "u_label": "Jonction 212",
+          "v_label": "Bas TMX Savoleyres",
+          "kind": "piste",
+          "name": "Route de la Croix de Coeur",
+          "weight": 5.71
+        },
+        {
+          "u": 33,
+          "v": 27,
+          "u_label": "Bas TMX Savoleyres",
+          "v_label": "Bas Les Esserts-Les Planards",
+          "kind": "lift_down",
+          "name": "Les Esserts-Les Planards (descente)",
+          "weight": 6.8
+        }
+      ],
       "has_bruson": true,
       "has_savoleyres": true,
       "top_lifts": [
@@ -2537,16 +3143,16 @@
           10
         ],
         [
-          "Funispace",
-          9
-        ],
-        [
           "Tzoumaz",
           9
         ],
         [
           "Pasay",
           8
+        ],
+        [
+          "Attelas",
+          6
         ],
         [
           "Grand-Tsai",
@@ -2567,37 +3173,119 @@
       ],
       "top_extra_pistes": [
         [
-          "La Chaux",
-          16
-        ],
-        [
-          "Trabanta",
-          16
-        ],
-        [
-          "Mix",
-          15
-        ],
-        [
           "Piste Sans Nom 3",
-          13
-        ],
-        [
-          "Lac",
-          10
-        ],
-        [
-          "Les Mayens",
           8
         ],
         [
-          "Grand Tsaï",
+          "Chemin de Daboné",
           7
         ],
         [
-          "La Pasay FIS",
+          "La Chaux",
           7
+        ],
+        [
+          "Lac",
+          6
+        ],
+        [
+          "La Pasay FIS",
+          5
+        ],
+        [
+          "Sentier des Lacs",
+          4
+        ],
+        [
+          "Vallon d'Arbi/Col des Mines",
+          4
+        ],
+        [
+          "Piste Sans Nom 1",
+          4
         ]
+      ],
+      "top_extra_pistes_detail": [
+        {
+          "name": "Piste Sans Nom 3",
+          "max_extra_arc": 8,
+          "max_total_arc": 9,
+          "equiv_full_runs": 3.6,
+          "extra_km": 6.62,
+          "extra_min": 18.1,
+          "n_base_segs": 4,
+          "old_segment_sum": 13
+        },
+        {
+          "name": "Chemin de Daboné",
+          "max_extra_arc": 7,
+          "max_total_arc": 8,
+          "equiv_full_runs": 7.0,
+          "extra_km": 2.58,
+          "extra_min": 8.3,
+          "n_base_segs": 1,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "La Chaux",
+          "max_extra_arc": 7,
+          "max_total_arc": 8,
+          "equiv_full_runs": 2.1,
+          "extra_km": 2.49,
+          "extra_min": 6.0,
+          "n_base_segs": 6,
+          "old_segment_sum": 16
+        },
+        {
+          "name": "Lac",
+          "max_extra_arc": 6,
+          "max_total_arc": 7,
+          "equiv_full_runs": 1.6,
+          "extra_km": 2.27,
+          "extra_min": 5.4,
+          "n_base_segs": 10,
+          "old_segment_sum": 18
+        },
+        {
+          "name": "La Pasay FIS",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 1.8,
+          "extra_km": 2.74,
+          "extra_min": 11.4,
+          "n_base_segs": 3,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Sentier des Lacs",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 4.0,
+          "extra_km": 4.67,
+          "extra_min": 20.0,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        },
+        {
+          "name": "Vallon d'Arbi/Col des Mines",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 4.0,
+          "extra_km": 3.19,
+          "extra_min": 13.7,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        },
+        {
+          "name": "Piste Sans Nom 1",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 1.9,
+          "extra_km": 3.68,
+          "extra_min": 11.8,
+          "n_base_segs": 2,
+          "old_segment_sum": 4
+        }
       ],
       "edge_passages": {
         "168": 2,
@@ -2660,11 +3348,12 @@
         "160": 3,
         "205": 2,
         "276": 4,
-        "14": 9,
+        "14": 3,
         "277": 3,
         "323": 1,
         "150": 2,
-        "275": 11,
+        "275": 5,
+        "1": 6,
         "129": 1,
         "151": 1,
         "317": 1,
@@ -2676,16 +3365,16 @@
         "383": 2,
         "90": 2,
         "96": 1,
-        "238": 1,
+        "238": 5,
         "241": 1,
         "91": 2,
         "148": 1,
-        "239": 2,
-        "236": 4,
-        "414": 5,
+        "239": 6,
+        "236": 2,
+        "414": 1,
         "45": 2,
         "95": 1,
-        "237": 3,
+        "237": 1,
         "120": 1,
         "369": 5,
         "111": 8,
@@ -2704,8 +3393,8 @@
         "256": 3,
         "257": 3,
         "408": 1,
-        "66": 1,
         "64": 3,
+        "66": 1,
         "342": 1,
         "315": 1,
         "135": 2,
@@ -2872,8 +3561,8 @@
         "93": 2,
         "422": 1,
         "321": 2,
-        "242": 3,
-        "119": 1,
+        "242": 7,
+        "119": 5,
         "233": 2,
         "344": 2,
         "345": 3,
@@ -2910,8 +3599,8 @@
         "127": 2,
         "294": 1,
         "128": 3,
-        "10": 3,
         "58": 2,
+        "10": 3,
         "63": 2,
         "130": 1,
         "152": 1,
@@ -2963,8 +3652,8 @@
         "412": 1,
         "413": 2,
         "217": 1,
-        "22": 2,
         "51": 1,
+        "22": 2,
         "223": 2,
         "224": 1,
         "226": 1,
@@ -3298,18 +3987,63 @@
       "n_nodes_scc1": 250,
       "n_pistes_req": 142,
       "km_req": 173.0,
-      "km_total_ski": 259.3,
+      "km_total_ski": 258.8,
       "total_lifts_taken": 133,
+      "n_lifts_up": 132,
+      "n_lifts_down": 1,
+      "n_distinct_lifts": 51,
       "comps_before": 2,
-      "T_bridge_min": 13.3,
+      "T_bridge_min": 15.2,
       "T_req_min": 530.4,
-      "T_extra_min": 883.9,
-      "T_star_min": 1414.3,
+      "T_extra_min": 923.6,
+      "T_star_min": 1454.0,
       "T_req_fmt": "8 h 50",
-      "T_extra_fmt": "14 h 44",
-      "T_star_fmt": "23 h 34",
-      "ratio": 2.67,
-      "n_steps": 748,
+      "T_extra_fmt": "15 h 24",
+      "T_star_fmt": "24 h 14",
+      "ratio": 2.74,
+      "n_steps": 744,
+      "lb_deg": 1438.83,
+      "gap_deg_pct": 1.05,
+      "lb_cert": 1453.99,
+      "gap_cert_pct": 0.0,
+      "forced_bridges": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "arc_uv": "Châble - Verbier",
+          "arc_vu": "Châble - Verbier (descente)",
+          "bonus": 15.16,
+          "unit": "min"
+        }
+      ],
+      "bridges_added": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "time_min": 15.16
+        }
+      ],
+      "downhill_cabins_used": [
+        {
+          "name": "Châble - Verbier",
+          "passages": 1,
+          "from_label": "Médran (Verbier)",
+          "to_label": "Bas Châble - Mayens de Bruson",
+          "weight_min": 7.58
+        }
+      ],
+      "time_breakdown": {
+        "pistes_req_pct": 36.5,
+        "pistes_transit_pct": 16.5,
+        "remontees_trajet_pct": 45.2,
+        "remontees_attente_pct": 0.0,
+        "navette_et_opt_pct": 1.8
+      },
+      "savoleyres_alt_path": [],
       "has_bruson": true,
       "has_savoleyres": true,
       "top_lifts": [
@@ -3320,10 +4054,6 @@
         [
           "Mayentzet",
           7
-        ],
-        [
-          "Funispace",
-          6
         ],
         [
           "Tzoumaz",
@@ -3344,41 +4074,127 @@
         [
           "Rouge",
           4
+        ],
+        [
+          "Tournelle",
+          4
         ]
       ],
       "top_extra_pistes": [
         [
-          "Trabanta",
-          18
-        ],
-        [
           "La Chaux",
-          16
-        ],
-        [
-          "Mix",
-          12
-        ],
-        [
-          "Lac",
-          10
+          7
         ],
         [
           "Piste Sans Nom 3",
-          10
-        ],
-        [
-          "Les Mayens",
-          8
-        ],
-        [
-          "Grand Tsaï",
-          7
+          5
         ],
         [
           "La Pasay FIS",
-          7
+          5
+        ],
+        [
+          "Trabanta",
+          5
+        ],
+        [
+          "Chemin de Daboné",
+          4
+        ],
+        [
+          "Altiport",
+          4
+        ],
+        [
+          "Mix",
+          4
+        ],
+        [
+          "Piste Sans Nom 43",
+          4
         ]
+      ],
+      "top_extra_pistes_detail": [
+        {
+          "name": "La Chaux",
+          "max_extra_arc": 7,
+          "max_total_arc": 8,
+          "equiv_full_runs": 2.1,
+          "extra_km": 2.49,
+          "extra_min": 6.0,
+          "n_base_segs": 6,
+          "old_segment_sum": 16
+        },
+        {
+          "name": "Piste Sans Nom 3",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 2.6,
+          "extra_km": 4.85,
+          "extra_min": 13.2,
+          "n_base_segs": 4,
+          "old_segment_sum": 10
+        },
+        {
+          "name": "La Pasay FIS",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 1.8,
+          "extra_km": 2.74,
+          "extra_min": 11.4,
+          "n_base_segs": 3,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Trabanta",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 0.9,
+          "extra_km": 2.9,
+          "extra_min": 6.9,
+          "n_base_segs": 14,
+          "old_segment_sum": 18
+        },
+        {
+          "name": "Chemin de Daboné",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.47,
+          "extra_min": 4.7,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        },
+        {
+          "name": "Altiport",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 0.8,
+          "extra_km": 1.84,
+          "extra_min": 4.4,
+          "n_base_segs": 4,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Mix",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 3.0,
+          "extra_km": 1.17,
+          "extra_min": 3.3,
+          "n_base_segs": 3,
+          "old_segment_sum": 9
+        },
+        {
+          "name": "Piste Sans Nom 43",
+          "max_extra_arc": 4,
+          "max_total_arc": 4,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.05,
+          "extra_min": 2.8,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        }
       ],
       "edge_passages": {
         "168": 2,
@@ -3441,11 +4257,12 @@
         "160": 3,
         "205": 2,
         "276": 4,
-        "14": 6,
+        "14": 3,
         "277": 3,
         "323": 1,
         "150": 2,
-        "275": 8,
+        "275": 5,
+        "1": 3,
         "129": 1,
         "151": 1,
         "317": 1,
@@ -3457,16 +4274,16 @@
         "383": 2,
         "90": 2,
         "96": 1,
-        "238": 1,
+        "238": 2,
         "241": 1,
         "91": 2,
         "148": 1,
-        "239": 2,
-        "236": 4,
-        "414": 2,
+        "239": 3,
+        "236": 2,
+        "414": 1,
         "45": 2,
         "95": 1,
-        "237": 3,
+        "237": 1,
         "120": 1,
         "369": 2,
         "111": 5,
@@ -3655,8 +4472,8 @@
         "93": 2,
         "422": 1,
         "321": 2,
-        "242": 3,
-        "119": 1,
+        "242": 4,
+        "119": 2,
         "233": 2,
         "344": 2,
         "345": 3,
@@ -3680,8 +4497,8 @@
         "320": 2,
         "234": 1,
         "240": 1,
-        "30": 1,
         "29": 2,
+        "30": 1,
         "327": 2,
         "398": 1,
         "433": 1,
@@ -3694,8 +4511,8 @@
         "294": 1,
         "128": 3,
         "63": 2,
-        "10": 3,
         "58": 2,
+        "10": 3,
         "130": 1,
         "152": 1,
         "131": 2,
@@ -3746,8 +4563,8 @@
         "412": 1,
         "413": 2,
         "217": 1,
-        "51": 2,
         "22": 1,
+        "51": 2,
         "223": 2,
         "224": 1,
         "226": 1,
@@ -4082,18 +4899,63 @@
       "n_nodes_scc1": 250,
       "n_pistes_req": 142,
       "km_req": 173.0,
-      "km_total_ski": 258.3,
+      "km_total_ski": 257.8,
       "total_lifts_taken": 132,
+      "n_lifts_up": 131,
+      "n_lifts_down": 1,
+      "n_distinct_lifts": 51,
       "comps_before": 2,
-      "T_bridge_min": 23.3,
+      "T_bridge_min": 25.2,
       "T_req_min": 530.4,
-      "T_extra_min": 1544.4,
-      "T_star_min": 2074.8,
+      "T_extra_min": 1583.7,
+      "T_star_min": 2114.1,
       "T_req_fmt": "8 h 50",
-      "T_extra_fmt": "25 h 44",
-      "T_star_fmt": "34 h 35",
-      "ratio": 3.91,
-      "n_steps": 742,
+      "T_extra_fmt": "26 h 24",
+      "T_star_fmt": "35 h 14",
+      "ratio": 3.99,
+      "n_steps": 738,
+      "lb_deg": 2088.99,
+      "gap_deg_pct": 1.2,
+      "lb_cert": 2114.15,
+      "gap_cert_pct": 0.0,
+      "forced_bridges": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "arc_uv": "Châble - Verbier",
+          "arc_vu": "Châble - Verbier (descente)",
+          "bonus": 25.16,
+          "unit": "min"
+        }
+      ],
+      "bridges_added": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "time_min": 25.16
+        }
+      ],
+      "downhill_cabins_used": [
+        {
+          "name": "Châble - Verbier",
+          "passages": 1,
+          "from_label": "Médran (Verbier)",
+          "to_label": "Bas Châble - Mayens de Bruson",
+          "weight_min": 12.58
+        }
+      ],
+      "time_breakdown": {
+        "pistes_req_pct": 25.1,
+        "pistes_transit_pct": 11.2,
+        "remontees_trajet_pct": 31.2,
+        "remontees_attente_pct": 31.2,
+        "navette_et_opt_pct": 1.3
+      },
+      "savoleyres_alt_path": [],
       "has_bruson": true,
       "has_savoleyres": true,
       "top_lifts": [
@@ -4104,10 +4966,6 @@
         [
           "Mayentzet",
           7
-        ],
-        [
-          "Funispace",
-          6
         ],
         [
           "Tzoumaz",
@@ -4128,41 +4986,127 @@
         [
           "Rouge",
           4
+        ],
+        [
+          "Tournelle",
+          4
         ]
       ],
       "top_extra_pistes": [
         [
           "La Chaux",
-          16
-        ],
-        [
-          "Trabanta",
-          16
-        ],
-        [
-          "Mix",
-          12
-        ],
-        [
-          "Lac",
-          10
+          7
         ],
         [
           "Piste Sans Nom 3",
-          10
-        ],
-        [
-          "Les Mayens",
-          8
-        ],
-        [
-          "Grand Tsaï",
-          7
+          5
         ],
         [
           "La Pasay FIS",
-          7
+          5
+        ],
+        [
+          "Trabanta",
+          4
+        ],
+        [
+          "Chemin de Daboné",
+          4
+        ],
+        [
+          "Altiport",
+          4
+        ],
+        [
+          "Mix",
+          4
+        ],
+        [
+          "Piste Sans Nom 43",
+          4
         ]
+      ],
+      "top_extra_pistes_detail": [
+        {
+          "name": "La Chaux",
+          "max_extra_arc": 7,
+          "max_total_arc": 8,
+          "equiv_full_runs": 2.1,
+          "extra_km": 2.49,
+          "extra_min": 6.0,
+          "n_base_segs": 6,
+          "old_segment_sum": 16
+        },
+        {
+          "name": "Piste Sans Nom 3",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 2.6,
+          "extra_km": 4.85,
+          "extra_min": 13.2,
+          "n_base_segs": 4,
+          "old_segment_sum": 10
+        },
+        {
+          "name": "La Pasay FIS",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 1.8,
+          "extra_km": 2.74,
+          "extra_min": 11.4,
+          "n_base_segs": 3,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Trabanta",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 0.8,
+          "extra_km": 2.61,
+          "extra_min": 6.2,
+          "n_base_segs": 14,
+          "old_segment_sum": 16
+        },
+        {
+          "name": "Chemin de Daboné",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.47,
+          "extra_min": 4.7,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        },
+        {
+          "name": "Altiport",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 0.8,
+          "extra_km": 1.84,
+          "extra_min": 4.4,
+          "n_base_segs": 4,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Mix",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 3.0,
+          "extra_km": 1.17,
+          "extra_min": 3.3,
+          "n_base_segs": 3,
+          "old_segment_sum": 9
+        },
+        {
+          "name": "Piste Sans Nom 43",
+          "max_extra_arc": 4,
+          "max_total_arc": 4,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.05,
+          "extra_min": 2.8,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        }
       ],
       "edge_passages": {
         "168": 2,
@@ -4201,8 +5145,8 @@
         "101": 1,
         "7": 4,
         "470": 4,
-        "6": 4,
         "23": 2,
+        "6": 4,
         "157": 1,
         "161": 2,
         "43": 1,
@@ -4225,11 +5169,12 @@
         "160": 3,
         "205": 2,
         "276": 4,
-        "14": 6,
+        "14": 3,
         "277": 3,
         "323": 1,
         "150": 2,
-        "275": 8,
+        "275": 5,
+        "1": 3,
         "129": 1,
         "151": 1,
         "317": 1,
@@ -4241,16 +5186,16 @@
         "383": 2,
         "90": 2,
         "96": 1,
-        "238": 1,
+        "238": 2,
         "241": 1,
         "91": 2,
         "148": 1,
-        "239": 2,
-        "236": 4,
-        "414": 2,
+        "239": 3,
+        "236": 2,
+        "414": 1,
         "45": 2,
         "95": 1,
-        "237": 3,
+        "237": 1,
         "120": 1,
         "369": 2,
         "111": 5,
@@ -4270,8 +5215,8 @@
         "256": 3,
         "257": 3,
         "408": 1,
-        "66": 1,
         "64": 3,
+        "66": 1,
         "342": 1,
         "315": 1,
         "62": 3,
@@ -4439,8 +5384,8 @@
         "93": 2,
         "422": 1,
         "321": 2,
-        "242": 3,
-        "119": 1,
+        "242": 4,
+        "119": 2,
         "233": 2,
         "344": 2,
         "345": 3,
@@ -4464,8 +5409,8 @@
         "320": 2,
         "234": 1,
         "240": 1,
-        "30": 1,
         "29": 2,
+        "30": 1,
         "327": 2,
         "398": 1,
         "433": 1,
@@ -4495,8 +5440,8 @@
         "378": 3,
         "379": 4,
         "243": 2,
-        "74": 1,
         "55": 2,
+        "74": 1,
         "191": 2,
         "322": 3,
         "158": 1,
@@ -4866,18 +5811,63 @@
       "n_nodes_scc1": 250,
       "n_pistes_req": 142,
       "km_req": 173.0,
-      "km_total_ski": 258.3,
+      "km_total_ski": 257.8,
       "total_lifts_taken": 132,
+      "n_lifts_up": 131,
+      "n_lifts_down": 1,
+      "n_distinct_lifts": 51,
       "comps_before": 2,
-      "T_bridge_min": 19.3,
+      "T_bridge_min": 21.2,
       "T_req_min": 707.1,
-      "T_extra_min": 1363.7,
-      "T_star_min": 2070.8,
+      "T_extra_min": 1402.4,
+      "T_star_min": 2109.6,
       "T_req_fmt": "11 h 47",
-      "T_extra_fmt": "22 h 44",
-      "T_star_fmt": "34 h 31",
-      "ratio": 2.93,
-      "n_steps": 742,
+      "T_extra_fmt": "23 h 22",
+      "T_star_fmt": "35 h 10",
+      "ratio": 2.98,
+      "n_steps": 738,
+      "lb_deg": 2088.41,
+      "gap_deg_pct": 1.01,
+      "lb_cert": 2109.57,
+      "gap_cert_pct": 0.0,
+      "forced_bridges": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "arc_uv": "Châble - Verbier",
+          "arc_vu": "Châble - Verbier (descente)",
+          "bonus": 21.16,
+          "unit": "min"
+        }
+      ],
+      "bridges_added": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "time_min": 21.16
+        }
+      ],
+      "downhill_cabins_used": [
+        {
+          "name": "Châble - Verbier",
+          "passages": 1,
+          "from_label": "Médran (Verbier)",
+          "to_label": "Bas Châble - Mayens de Bruson",
+          "weight_min": 10.58
+        }
+      ],
+      "time_breakdown": {
+        "pistes_req_pct": 33.5,
+        "pistes_transit_pct": 14.9,
+        "remontees_trajet_pct": 31.3,
+        "remontees_attente_pct": 18.8,
+        "navette_et_opt_pct": 1.5
+      },
+      "savoleyres_alt_path": [],
       "has_bruson": true,
       "has_savoleyres": true,
       "top_lifts": [
@@ -4888,10 +5878,6 @@
         [
           "Mayentzet",
           7
-        ],
-        [
-          "Funispace",
-          6
         ],
         [
           "Tzoumaz",
@@ -4912,41 +5898,127 @@
         [
           "Rouge",
           4
+        ],
+        [
+          "Tournelle",
+          4
         ]
       ],
       "top_extra_pistes": [
         [
           "La Chaux",
-          16
-        ],
-        [
-          "Trabanta",
-          16
-        ],
-        [
-          "Mix",
-          12
-        ],
-        [
-          "Lac",
-          10
+          7
         ],
         [
           "Piste Sans Nom 3",
-          10
-        ],
-        [
-          "Les Mayens",
-          8
-        ],
-        [
-          "Grand Tsaï",
-          7
+          5
         ],
         [
           "La Pasay FIS",
-          7
+          5
+        ],
+        [
+          "Trabanta",
+          4
+        ],
+        [
+          "Chemin de Daboné",
+          4
+        ],
+        [
+          "Altiport",
+          4
+        ],
+        [
+          "Mix",
+          4
+        ],
+        [
+          "Piste Sans Nom 43",
+          4
         ]
+      ],
+      "top_extra_pistes_detail": [
+        {
+          "name": "La Chaux",
+          "max_extra_arc": 7,
+          "max_total_arc": 8,
+          "equiv_full_runs": 2.1,
+          "extra_km": 2.49,
+          "extra_min": 7.9,
+          "n_base_segs": 6,
+          "old_segment_sum": 16
+        },
+        {
+          "name": "Piste Sans Nom 3",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 2.6,
+          "extra_km": 4.85,
+          "extra_min": 17.7,
+          "n_base_segs": 4,
+          "old_segment_sum": 10
+        },
+        {
+          "name": "La Pasay FIS",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 1.8,
+          "extra_km": 2.74,
+          "extra_min": 15.2,
+          "n_base_segs": 3,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Trabanta",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 0.8,
+          "extra_km": 2.61,
+          "extra_min": 8.3,
+          "n_base_segs": 14,
+          "old_segment_sum": 16
+        },
+        {
+          "name": "Chemin de Daboné",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.47,
+          "extra_min": 6.3,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        },
+        {
+          "name": "Altiport",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 0.8,
+          "extra_km": 1.84,
+          "extra_min": 5.8,
+          "n_base_segs": 4,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Mix",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 3.0,
+          "extra_km": 1.17,
+          "extra_min": 4.4,
+          "n_base_segs": 3,
+          "old_segment_sum": 9
+        },
+        {
+          "name": "Piste Sans Nom 43",
+          "max_extra_arc": 4,
+          "max_total_arc": 4,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.05,
+          "extra_min": 3.8,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        }
       ],
       "edge_passages": {
         "168": 2,
@@ -4984,8 +6056,8 @@
         "16": 1,
         "101": 1,
         "7": 4,
-        "470": 4,
         "23": 2,
+        "470": 4,
         "6": 4,
         "157": 1,
         "161": 2,
@@ -5009,11 +6081,12 @@
         "160": 3,
         "205": 2,
         "276": 4,
-        "14": 6,
+        "14": 3,
         "277": 3,
         "323": 1,
         "150": 2,
-        "275": 8,
+        "275": 5,
+        "1": 3,
         "129": 1,
         "151": 1,
         "317": 1,
@@ -5025,16 +6098,16 @@
         "383": 2,
         "90": 2,
         "96": 1,
-        "238": 1,
+        "238": 2,
         "241": 1,
         "91": 2,
         "148": 1,
-        "239": 2,
-        "236": 4,
-        "414": 2,
+        "239": 3,
+        "236": 2,
+        "414": 1,
         "45": 2,
         "95": 1,
-        "237": 3,
+        "237": 1,
         "120": 1,
         "369": 2,
         "111": 5,
@@ -5054,8 +6127,8 @@
         "256": 3,
         "257": 3,
         "408": 1,
-        "66": 1,
         "64": 3,
+        "66": 1,
         "342": 1,
         "315": 1,
         "62": 3,
@@ -5223,8 +6296,8 @@
         "93": 2,
         "422": 1,
         "321": 2,
-        "242": 3,
-        "119": 1,
+        "242": 4,
+        "119": 2,
         "233": 2,
         "344": 2,
         "345": 3,
@@ -5248,8 +6321,8 @@
         "320": 2,
         "234": 1,
         "240": 1,
-        "30": 1,
         "29": 2,
+        "30": 1,
         "327": 2,
         "398": 1,
         "433": 1,
@@ -5274,8 +6347,8 @@
         "137": 1,
         "386": 1,
         "376": 2,
-        "49": 2,
         "440": 2,
+        "49": 2,
         "378": 3,
         "379": 4,
         "243": 2,
@@ -5650,18 +6723,63 @@
       "n_nodes_scc1": 250,
       "n_pistes_req": 142,
       "km_req": 173.0,
-      "km_total_ski": 258.3,
+      "km_total_ski": 257.7,
       "total_lifts_taken": 132,
+      "n_lifts_up": 131,
+      "n_lifts_down": 1,
+      "n_distinct_lifts": 51,
       "comps_before": 2,
-      "T_bridge_min": 19.3,
+      "T_bridge_min": 21.2,
       "T_req_min": 379.0,
-      "T_extra_min": 1209.0,
-      "T_star_min": 1588.0,
+      "T_extra_min": 1248.9,
+      "T_star_min": 1627.9,
       "T_req_fmt": "6 h 19",
-      "T_extra_fmt": "20 h 09",
-      "T_star_fmt": "26 h 28",
-      "ratio": 4.19,
-      "n_steps": 742,
+      "T_extra_fmt": "20 h 49",
+      "T_star_fmt": "27 h 08",
+      "ratio": 4.3,
+      "n_steps": 736,
+      "lb_deg": 1606.74,
+      "gap_deg_pct": 1.32,
+      "lb_cert": 1627.9,
+      "gap_cert_pct": 0.0,
+      "forced_bridges": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "arc_uv": "Châble - Verbier",
+          "arc_vu": "Châble - Verbier (descente)",
+          "bonus": 21.16,
+          "unit": "min"
+        }
+      ],
+      "bridges_added": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "time_min": 21.16
+        }
+      ],
+      "downhill_cabins_used": [
+        {
+          "name": "Châble - Verbier",
+          "passages": 1,
+          "from_label": "Médran (Verbier)",
+          "to_label": "Bas Châble - Mayens de Bruson",
+          "weight_min": 10.58
+        }
+      ],
+      "time_breakdown": {
+        "pistes_req_pct": 23.3,
+        "pistes_transit_pct": 10.4,
+        "remontees_trajet_pct": 40.6,
+        "remontees_attente_pct": 24.3,
+        "navette_et_opt_pct": 1.4
+      },
+      "savoleyres_alt_path": [],
       "has_bruson": true,
       "has_savoleyres": true,
       "top_lifts": [
@@ -5672,10 +6790,6 @@
         [
           "Mayentzet",
           7
-        ],
-        [
-          "Funispace",
-          6
         ],
         [
           "Tzoumaz",
@@ -5694,6 +6808,10 @@
           4
         ],
         [
+          "Funispace",
+          4
+        ],
+        [
           "Rouge",
           4
         ]
@@ -5701,36 +6819,118 @@
       "top_extra_pistes": [
         [
           "La Chaux",
-          16
-        ],
-        [
-          "Trabanta",
-          16
-        ],
-        [
-          "Mix",
-          12
+          7
         ],
         [
           "Piste Sans Nom 3",
-          10
-        ],
-        [
-          "Lac",
-          8
-        ],
-        [
-          "Les Mayens",
-          8
-        ],
-        [
-          "Grand Tsaï",
-          7
+          5
         ],
         [
           "La Pasay FIS",
-          7
+          5
+        ],
+        [
+          "Mix",
+          5
+        ],
+        [
+          "Trabanta",
+          4
+        ],
+        [
+          "Chemin de Daboné",
+          4
+        ],
+        [
+          "Altiport",
+          4
+        ],
+        [
+          "Piste Sans Nom 43",
+          4
         ]
+      ],
+      "top_extra_pistes_detail": [
+        {
+          "name": "La Chaux",
+          "max_extra_arc": 7,
+          "max_total_arc": 8,
+          "equiv_full_runs": 2.1,
+          "extra_km": 2.49,
+          "extra_min": 4.3,
+          "n_base_segs": 6,
+          "old_segment_sum": 16
+        },
+        {
+          "name": "Piste Sans Nom 3",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 2.6,
+          "extra_km": 4.85,
+          "extra_min": 9.4,
+          "n_base_segs": 4,
+          "old_segment_sum": 10
+        },
+        {
+          "name": "La Pasay FIS",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 1.8,
+          "extra_km": 2.74,
+          "extra_min": 8.2,
+          "n_base_segs": 3,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Mix",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 3.3,
+          "extra_km": 1.28,
+          "extra_min": 2.6,
+          "n_base_segs": 3,
+          "old_segment_sum": 10
+        },
+        {
+          "name": "Trabanta",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 0.8,
+          "extra_km": 2.61,
+          "extra_min": 4.4,
+          "n_base_segs": 14,
+          "old_segment_sum": 16
+        },
+        {
+          "name": "Chemin de Daboné",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.47,
+          "extra_min": 3.4,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        },
+        {
+          "name": "Altiport",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 0.8,
+          "extra_km": 1.84,
+          "extra_min": 3.1,
+          "n_base_segs": 4,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Piste Sans Nom 43",
+          "max_extra_arc": 4,
+          "max_total_arc": 4,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.05,
+          "extra_min": 2.0,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        }
       ],
       "edge_passages": {
         "168": 2,
@@ -5768,9 +6968,9 @@
         "16": 1,
         "101": 1,
         "7": 4,
-        "470": 4,
         "6": 4,
         "23": 2,
+        "470": 4,
         "157": 1,
         "161": 2,
         "43": 1,
@@ -5793,11 +6993,12 @@
         "160": 3,
         "205": 2,
         "276": 4,
-        "14": 6,
+        "14": 4,
         "277": 3,
         "323": 1,
         "150": 2,
-        "275": 8,
+        "275": 6,
+        "1": 2,
         "129": 1,
         "151": 1,
         "317": 1,
@@ -5814,10 +7015,10 @@
         "91": 2,
         "148": 1,
         "239": 2,
-        "236": 4,
+        "236": 2,
         "414": 2,
         "45": 2,
-        "95": 3,
+        "95": 1,
         "237": 1,
         "120": 1,
         "369": 2,
@@ -6032,8 +7233,8 @@
         "320": 2,
         "234": 1,
         "240": 1,
-        "29": 2,
         "30": 1,
+        "29": 2,
         "327": 2,
         "398": 1,
         "433": 1,
@@ -6058,13 +7259,13 @@
         "137": 1,
         "386": 1,
         "376": 2,
-        "440": 2,
         "49": 2,
+        "440": 2,
         "378": 3,
         "379": 4,
         "243": 2,
-        "74": 1,
         "55": 2,
+        "74": 1,
         "191": 2,
         "322": 3,
         "158": 1,
@@ -6098,8 +7299,8 @@
         "412": 1,
         "413": 2,
         "217": 1,
-        "51": 1,
         "22": 2,
+        "51": 1,
         "223": 2,
         "224": 1,
         "226": 1,
@@ -6434,18 +7635,63 @@
       "n_nodes_scc1": 250,
       "n_pistes_req": 185,
       "km_req": 179.7,
-      "km_total_ski": 291.0,
+      "km_total_ski": 290.5,
       "total_lifts_taken": 149,
+      "n_lifts_up": 148,
+      "n_lifts_down": 1,
+      "n_distinct_lifts": 51,
       "comps_before": 2,
-      "T_bridge_min": 19.3,
+      "T_bridge_min": 21.2,
       "T_req_min": 549.0,
-      "T_extra_min": 1497.1,
-      "T_star_min": 2046.1,
+      "T_extra_min": 1544.0,
+      "T_star_min": 2093.1,
       "T_req_fmt": "9 h 09",
-      "T_extra_fmt": "24 h 57",
-      "T_star_fmt": "34 h 06",
-      "ratio": 3.73,
-      "n_steps": 855,
+      "T_extra_fmt": "25 h 44",
+      "T_star_fmt": "34 h 53",
+      "ratio": 3.81,
+      "n_steps": 851,
+      "lb_deg": 2071.89,
+      "gap_deg_pct": 1.02,
+      "lb_cert": 2093.05,
+      "gap_cert_pct": 0.0,
+      "forced_bridges": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "arc_uv": "Châble - Verbier",
+          "arc_vu": "Châble - Verbier (descente)",
+          "bonus": 21.16,
+          "unit": "min"
+        }
+      ],
+      "bridges_added": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "time_min": 21.16
+        }
+      ],
+      "downhill_cabins_used": [
+        {
+          "name": "Châble - Verbier",
+          "passages": 1,
+          "from_label": "Médran (Verbier)",
+          "to_label": "Bas Châble - Mayens de Bruson",
+          "weight_min": 10.58
+        }
+      ],
+      "time_breakdown": {
+        "pistes_req_pct": 26.2,
+        "pistes_transit_pct": 15.3,
+        "remontees_trajet_pct": 36.2,
+        "remontees_attente_pct": 21.4,
+        "navette_et_opt_pct": 1.0
+      },
+      "savoleyres_alt_path": [],
       "has_bruson": true,
       "has_savoleyres": true,
       "top_lifts": [
@@ -6456,10 +7702,6 @@
         [
           "Pasay",
           8
-        ],
-        [
-          "Funispace",
-          7
         ],
         [
           "Tzoumaz",
@@ -6480,41 +7722,127 @@
         [
           "Muraz",
           5
+        ],
+        [
+          "Chaux 2",
+          4
         ]
       ],
       "top_extra_pistes": [
         [
           "La Chaux",
-          20
-        ],
-        [
-          "Trabanta",
-          17
-        ],
-        [
-          "Mix",
-          12
-        ],
-        [
-          "Altiport",
-          12
+          8
         ],
         [
           "Piste Sans Nom 3",
-          12
+          6
         ],
         [
-          "Alpage",
-          11
+          "Altiport",
+          6
         ],
         [
-          "Tortin - Siviez",
-          10
+          "La Pasay FIS",
+          5
         ],
         [
-          "Lac",
-          9
+          "Trabanta",
+          5
+        ],
+        [
+          "Chemin de Daboné",
+          5
+        ],
+        [
+          "Mix",
+          5
+        ],
+        [
+          "Piste Sans Nom 74",
+          5
         ]
+      ],
+      "top_extra_pistes_detail": [
+        {
+          "name": "La Chaux",
+          "max_extra_arc": 8,
+          "max_total_arc": 9,
+          "equiv_full_runs": 2.8,
+          "extra_km": 3.21,
+          "extra_min": 7.7,
+          "n_base_segs": 6,
+          "old_segment_sum": 20
+        },
+        {
+          "name": "Piste Sans Nom 3",
+          "max_extra_arc": 6,
+          "max_total_arc": 7,
+          "equiv_full_runs": 3.2,
+          "extra_km": 5.79,
+          "extra_min": 15.8,
+          "n_base_segs": 4,
+          "old_segment_sum": 12
+        },
+        {
+          "name": "Altiport",
+          "max_extra_arc": 6,
+          "max_total_arc": 7,
+          "equiv_full_runs": 2.0,
+          "extra_km": 4.32,
+          "extra_min": 10.3,
+          "n_base_segs": 4,
+          "old_segment_sum": 12
+        },
+        {
+          "name": "La Pasay FIS",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 1.8,
+          "extra_km": 2.74,
+          "extra_min": 11.4,
+          "n_base_segs": 3,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Trabanta",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 0.9,
+          "extra_km": 2.87,
+          "extra_min": 6.9,
+          "n_base_segs": 14,
+          "old_segment_sum": 17
+        },
+        {
+          "name": "Chemin de Daboné",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 5.0,
+          "extra_km": 1.84,
+          "extra_min": 5.9,
+          "n_base_segs": 1,
+          "old_segment_sum": 5
+        },
+        {
+          "name": "Mix",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 2.9,
+          "extra_km": 1.13,
+          "extra_min": 3.2,
+          "n_base_segs": 3,
+          "old_segment_sum": 9
+        },
+        {
+          "name": "Piste Sans Nom 74",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 5.0,
+          "extra_km": 0.65,
+          "extra_min": 2.1,
+          "n_base_segs": 1,
+          "old_segment_sum": 5
+        }
       ],
       "edge_passages": {
         "168": 2,
@@ -6583,11 +7911,12 @@
         "205": 2,
         "276": 3,
         "450": 1,
-        "14": 7,
+        "14": 4,
         "277": 3,
         "323": 1,
         "150": 4,
-        "275": 9,
+        "275": 6,
+        "1": 3,
         "129": 1,
         "448": 1,
         "151": 2,
@@ -6602,17 +7931,17 @@
         "245": 2,
         "90": 2,
         "96": 1,
-        "238": 1,
+        "238": 2,
         "241": 1,
         "91": 2,
         "148": 1,
-        "239": 2,
-        "236": 3,
+        "239": 3,
+        "236": 1,
         "458": 1,
-        "414": 2,
+        "414": 1,
         "45": 2,
         "95": 1,
-        "237": 3,
+        "237": 1,
         "120": 1,
         "369": 2,
         "111": 6,
@@ -6632,8 +7961,8 @@
         "257": 3,
         "449": 1,
         "408": 2,
-        "64": 2,
         "66": 2,
+        "64": 2,
         "342": 1,
         "483": 1,
         "315": 1,
@@ -6827,8 +8156,8 @@
         "93": 2,
         "422": 2,
         "321": 2,
-        "242": 3,
-        "119": 1,
+        "242": 4,
+        "119": 2,
         "233": 2,
         "344": 3,
         "345": 4,
@@ -6851,8 +8180,8 @@
         "320": 2,
         "234": 1,
         "240": 1,
-        "30": 2,
         "29": 1,
+        "30": 2,
         "327": 2,
         "398": 1,
         "433": 1,
@@ -6865,8 +8194,8 @@
         "294": 1,
         "128": 3,
         "10": 3,
-        "63": 3,
         "58": 2,
+        "63": 3,
         "130": 2,
         "152": 1,
         "461": 1,
@@ -6881,8 +8210,8 @@
         "378": 3,
         "379": 5,
         "243": 2,
-        "74": 1,
         "55": 2,
+        "74": 1,
         "191": 2,
         "322": 3,
         "158": 1,
@@ -7246,18 +8575,63 @@
       "n_nodes_scc1": 250,
       "n_pistes_req": 114,
       "km_req": 163.7,
-      "km_total_ski": 247.9,
+      "km_total_ski": 247.2,
       "total_lifts_taken": 123,
+      "n_lifts_up": 122,
+      "n_lifts_down": 1,
+      "n_distinct_lifts": 48,
       "comps_before": 2,
-      "T_bridge_min": 19.3,
+      "T_bridge_min": 21.2,
       "T_req_min": 504.4,
-      "T_extra_min": 1218.4,
-      "T_star_min": 1722.8,
+      "T_extra_min": 1252.5,
+      "T_star_min": 1756.9,
       "T_req_fmt": "8 h 24",
-      "T_extra_fmt": "20 h 18",
-      "T_star_fmt": "28 h 43",
-      "ratio": 3.42,
-      "n_steps": 687,
+      "T_extra_fmt": "20 h 52",
+      "T_star_fmt": "29 h 17",
+      "ratio": 3.48,
+      "n_steps": 682,
+      "lb_deg": 1735.7,
+      "gap_deg_pct": 1.22,
+      "lb_cert": 1756.86,
+      "gap_cert_pct": 0.0,
+      "forced_bridges": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "arc_uv": "Châble - Verbier",
+          "arc_vu": "Châble - Verbier (descente)",
+          "bonus": 21.16,
+          "unit": "min"
+        }
+      ],
+      "bridges_added": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "time_min": 21.16
+        }
+      ],
+      "downhill_cabins_used": [
+        {
+          "name": "Châble - Verbier",
+          "passages": 1,
+          "from_label": "Médran (Verbier)",
+          "to_label": "Bas Châble - Mayens de Bruson",
+          "weight_min": 10.58
+        }
+      ],
+      "time_breakdown": {
+        "pistes_req_pct": 28.7,
+        "pistes_transit_pct": 12.4,
+        "remontees_trajet_pct": 35.5,
+        "remontees_attente_pct": 21.0,
+        "navette_et_opt_pct": 2.4
+      },
+      "savoleyres_alt_path": [],
       "has_bruson": true,
       "has_savoleyres": true,
       "top_lifts": [
@@ -7270,12 +8644,12 @@
           7
         ],
         [
-          "Funispace",
+          "Tzoumaz",
           6
         ],
         [
-          "Tzoumaz",
-          6
+          "Attelas",
+          5
         ],
         [
           "Grand-Tsai",
@@ -7296,37 +8670,119 @@
       ],
       "top_extra_pistes": [
         [
-          "Lac",
-          13
-        ],
-        [
-          "Mix",
-          12
-        ],
-        [
           "Piste Sans Nom 3",
-          10
-        ],
-        [
-          "La Chaux",
-          10
-        ],
-        [
-          "Trabanta",
-          9
-        ],
-        [
-          "Les Mayens",
-          9
-        ],
-        [
-          "Alpage",
-          8
+          5
         ],
         [
           "La Pasay FIS",
-          7
+          5
+        ],
+        [
+          "La Chaux",
+          5
+        ],
+        [
+          "Chemin de Daboné",
+          4
+        ],
+        [
+          "Altiport",
+          4
+        ],
+        [
+          "Lac",
+          4
+        ],
+        [
+          "Piste Sans Nom 43",
+          4
+        ],
+        [
+          "Piste Sans Nom 64",
+          4
         ]
+      ],
+      "top_extra_pistes_detail": [
+        {
+          "name": "Piste Sans Nom 3",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 2.6,
+          "extra_km": 4.85,
+          "extra_min": 13.2,
+          "n_base_segs": 4,
+          "old_segment_sum": 10
+        },
+        {
+          "name": "La Pasay FIS",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 1.8,
+          "extra_km": 2.74,
+          "extra_min": 11.4,
+          "n_base_segs": 3,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "La Chaux",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 1.1,
+          "extra_km": 1.32,
+          "extra_min": 3.1,
+          "n_base_segs": 6,
+          "old_segment_sum": 10
+        },
+        {
+          "name": "Chemin de Daboné",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.47,
+          "extra_min": 4.7,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        },
+        {
+          "name": "Altiport",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 0.8,
+          "extra_km": 1.84,
+          "extra_min": 4.4,
+          "n_base_segs": 4,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Lac",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 1.2,
+          "extra_km": 1.65,
+          "extra_min": 4.0,
+          "n_base_segs": 10,
+          "old_segment_sum": 13
+        },
+        {
+          "name": "Piste Sans Nom 43",
+          "max_extra_arc": 4,
+          "max_total_arc": 4,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.05,
+          "extra_min": 2.8,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        },
+        {
+          "name": "Piste Sans Nom 64",
+          "max_extra_arc": 4,
+          "max_total_arc": 4,
+          "equiv_full_runs": 4.0,
+          "extra_km": 0.32,
+          "extra_min": 0.8,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        }
       ],
       "edge_passages": {
         "168": 2,
@@ -7362,9 +8818,9 @@
         "16": 1,
         "101": 1,
         "7": 3,
-        "23": 2,
-        "470": 3,
         "6": 3,
+        "470": 3,
+        "23": 2,
         "157": 1,
         "161": 2,
         "43": 1,
@@ -7381,11 +8837,12 @@
         "160": 3,
         "205": 1,
         "276": 4,
-        "14": 6,
+        "14": 1,
         "277": 3,
         "323": 1,
         "150": 2,
-        "275": 8,
+        "275": 3,
+        "1": 5,
         "129": 1,
         "151": 1,
         "317": 1,
@@ -7397,15 +8854,14 @@
         "383": 2,
         "90": 2,
         "96": 1,
-        "238": 2,
+        "238": 4,
         "91": 2,
         "148": 1,
-        "239": 2,
-        "236": 5,
-        "414": 2,
+        "239": 4,
+        "236": 2,
         "45": 2,
         "95": 1,
-        "237": 4,
+        "237": 1,
         "111": 5,
         "244": 1,
         "487": 3,
@@ -7577,12 +9033,12 @@
         "123": 1,
         "432": 1,
         "321": 2,
-        "242": 3,
-        "119": 1,
+        "242": 5,
+        "119": 3,
         "233": 2,
         "344": 2,
-        "66": 1,
         "64": 3,
+        "66": 1,
         "408": 1,
         "345": 3,
         "109": 1,
@@ -7617,9 +9073,9 @@
         "127": 2,
         "294": 1,
         "128": 3,
-        "58": 2,
         "10": 3,
         "63": 2,
+        "58": 2,
         "130": 1,
         "152": 1,
         "131": 2,
@@ -7635,8 +9091,8 @@
         "378": 3,
         "379": 4,
         "243": 2,
-        "74": 1,
         "55": 2,
+        "74": 1,
         "191": 2,
         "322": 3,
         "158": 1,
@@ -8005,16 +9461,61 @@
       "km_req": 173.0,
       "km_total_ski": 287.5,
       "total_lifts_taken": 132,
+      "n_lifts_up": 131,
+      "n_lifts_down": 1,
+      "n_distinct_lifts": 43,
       "comps_before": 2,
-      "T_bridge_min": 2.0,
+      "T_bridge_min": 21.2,
       "T_req_min": 530.4,
-      "T_extra_min": 1400.0,
-      "T_star_min": 1930.4,
+      "T_extra_min": 1434.1,
+      "T_star_min": 1964.5,
       "T_req_fmt": "8 h 50",
-      "T_extra_fmt": "23 h 20",
-      "T_star_fmt": "32 h 10",
-      "ratio": 3.64,
+      "T_extra_fmt": "23 h 54",
+      "T_star_fmt": "32 h 45",
+      "ratio": 3.7,
       "n_steps": 783,
+      "lb_deg": 130.0,
+      "gap_deg_pct": 1.54,
+      "lb_cert": 132.0,
+      "gap_cert_pct": 0.0,
+      "forced_bridges": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "arc_uv": "Châble - Verbier",
+          "arc_vu": "Châble - Verbier (descente)",
+          "bonus": 2.0,
+          "unit": "rem"
+        }
+      ],
+      "bridges_added": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "time_min": 21.16
+        }
+      ],
+      "downhill_cabins_used": [
+        {
+          "name": "Châble - Verbier",
+          "passages": 1,
+          "from_label": "Médran (Verbier)",
+          "to_label": "Bas Châble - Mayens de Bruson",
+          "weight_min": 10.58
+        }
+      ],
+      "time_breakdown": {
+        "pistes_req_pct": 27.0,
+        "pistes_transit_pct": 16.8,
+        "remontees_trajet_pct": 34.7,
+        "remontees_attente_pct": 20.2,
+        "navette_et_opt_pct": 1.3
+      },
+      "savoleyres_alt_path": [],
       "has_bruson": true,
       "has_savoleyres": true,
       "top_lifts": [
@@ -8053,37 +9554,119 @@
       ],
       "top_extra_pistes": [
         [
-          "Trabanta",
-          24
+          "Piste Sans Nom 5",
+          7
         ],
         [
           "La Chaux",
-          16
-        ],
-        [
-          "Piste Sans Nom 5",
-          13
-        ],
-        [
-          "Les Mayens",
-          13
+          7
         ],
         [
           "Piste Sans Nom 3",
-          11
+          6
+        ],
+        [
+          "Trabanta",
+          6
+        ],
+        [
+          "La Pasay FIS",
+          5
         ],
         [
           "Altiport",
-          9
+          5
         ],
         [
-          "Alpage",
-          9
+          "Chemin de Daboné",
+          4
         ],
         [
-          "Lac",
-          8
+          "Piste Sans Nom 43",
+          4
         ]
+      ],
+      "top_extra_pistes_detail": [
+        {
+          "name": "Piste Sans Nom 5",
+          "max_extra_arc": 7,
+          "max_total_arc": 8,
+          "equiv_full_runs": 6.5,
+          "extra_km": 10.46,
+          "extra_min": 25.1,
+          "n_base_segs": 2,
+          "old_segment_sum": 13
+        },
+        {
+          "name": "La Chaux",
+          "max_extra_arc": 7,
+          "max_total_arc": 8,
+          "equiv_full_runs": 2.1,
+          "extra_km": 2.49,
+          "extra_min": 6.0,
+          "n_base_segs": 6,
+          "old_segment_sum": 16
+        },
+        {
+          "name": "Piste Sans Nom 3",
+          "max_extra_arc": 6,
+          "max_total_arc": 7,
+          "equiv_full_runs": 3.0,
+          "extra_km": 5.44,
+          "extra_min": 14.8,
+          "n_base_segs": 4,
+          "old_segment_sum": 11
+        },
+        {
+          "name": "Trabanta",
+          "max_extra_arc": 6,
+          "max_total_arc": 7,
+          "equiv_full_runs": 1.4,
+          "extra_km": 4.37,
+          "extra_min": 10.4,
+          "n_base_segs": 14,
+          "old_segment_sum": 24
+        },
+        {
+          "name": "La Pasay FIS",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 1.8,
+          "extra_km": 2.74,
+          "extra_min": 11.4,
+          "n_base_segs": 3,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Altiport",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 1.1,
+          "extra_km": 2.41,
+          "extra_min": 5.8,
+          "n_base_segs": 4,
+          "old_segment_sum": 9
+        },
+        {
+          "name": "Chemin de Daboné",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.47,
+          "extra_min": 4.7,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        },
+        {
+          "name": "Piste Sans Nom 43",
+          "max_extra_arc": 4,
+          "max_total_arc": 4,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.05,
+          "extra_min": 2.8,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        }
       ],
       "edge_passages": {
         "168": 2,
@@ -8505,6 +10088,1776 @@
         "423": 1,
         "32": 3
       }
+    },
+    {
+      "id": "min_remontees_lex",
+      "group": "Métier",
+      "label": "Objectif lexicographique (min. remontées, puis temps)",
+      "params": {
+        "include_freeride": true,
+        "allow_downhill_cabin": true,
+        "use_savoleyres_link": true,
+        "wait_lift_min": 3.0,
+        "speed_factor": 1.0,
+        "min_req_named_m": 120,
+        "min_req_unnamed_m": 300,
+        "objective": "min_lifts_lex",
+        "id": "min_remontees_lex",
+        "group": "Métier",
+        "label": "Objectif lexicographique (min. remontées, puis temps)"
+      },
+      "start_node": 17,
+      "start_label": "Médran (Verbier)",
+      "scc1_nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        53,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        162,
+        163,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        259
+      ],
+      "n_nodes_active": 249,
+      "n_nodes_scc1": 250,
+      "n_pistes_req": 142,
+      "km_req": 173.0,
+      "km_total_ski": 257.8,
+      "total_lifts_taken": 132,
+      "n_lifts_up": 131,
+      "n_lifts_down": 1,
+      "n_distinct_lifts": 51,
+      "comps_before": 2,
+      "T_bridge_min": 21.2,
+      "T_req_min": 530.4,
+      "T_extra_min": 1319.7,
+      "T_star_min": 1850.2,
+      "T_req_fmt": "8 h 50",
+      "T_extra_fmt": "22 h 00",
+      "T_star_fmt": "30 h 50",
+      "ratio": 3.49,
+      "n_steps": 738,
+      "lb_deg": 130.0,
+      "gap_deg_pct": 1.54,
+      "lb_cert": 132.0,
+      "gap_cert_pct": 0.0,
+      "forced_bridges": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "arc_uv": "Châble - Verbier",
+          "arc_vu": "Châble - Verbier (descente)",
+          "bonus": 2.0,
+          "unit": "rem"
+        }
+      ],
+      "bridges_added": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "time_min": 21.16
+        }
+      ],
+      "downhill_cabins_used": [
+        {
+          "name": "Châble - Verbier",
+          "passages": 1,
+          "from_label": "Médran (Verbier)",
+          "to_label": "Bas Châble - Mayens de Bruson",
+          "weight_min": 10.58
+        }
+      ],
+      "time_breakdown": {
+        "pistes_req_pct": 28.7,
+        "pistes_transit_pct": 12.8,
+        "remontees_trajet_pct": 35.7,
+        "remontees_attente_pct": 21.4,
+        "navette_et_opt_pct": 1.4
+      },
+      "savoleyres_alt_path": [],
+      "has_bruson": true,
+      "has_savoleyres": true,
+      "top_lifts": [
+        [
+          "Pasay",
+          8
+        ],
+        [
+          "Mayentzet",
+          7
+        ],
+        [
+          "Tzoumaz",
+          6
+        ],
+        [
+          "Grand-Tsai",
+          6
+        ],
+        [
+          "Chaux Express",
+          4
+        ],
+        [
+          "Chaux 2",
+          4
+        ],
+        [
+          "Rouge",
+          4
+        ],
+        [
+          "Tournelle",
+          4
+        ]
+      ],
+      "top_extra_pistes": [
+        [
+          "La Chaux",
+          7
+        ],
+        [
+          "Piste Sans Nom 3",
+          5
+        ],
+        [
+          "La Pasay FIS",
+          5
+        ],
+        [
+          "Trabanta",
+          4
+        ],
+        [
+          "Chemin de Daboné",
+          4
+        ],
+        [
+          "Altiport",
+          4
+        ],
+        [
+          "Mix",
+          4
+        ],
+        [
+          "Piste Sans Nom 43",
+          4
+        ]
+      ],
+      "top_extra_pistes_detail": [
+        {
+          "name": "La Chaux",
+          "max_extra_arc": 7,
+          "max_total_arc": 8,
+          "equiv_full_runs": 2.1,
+          "extra_km": 2.49,
+          "extra_min": 6.0,
+          "n_base_segs": 6,
+          "old_segment_sum": 16
+        },
+        {
+          "name": "Piste Sans Nom 3",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 2.6,
+          "extra_km": 4.85,
+          "extra_min": 13.2,
+          "n_base_segs": 4,
+          "old_segment_sum": 10
+        },
+        {
+          "name": "La Pasay FIS",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 1.8,
+          "extra_km": 2.74,
+          "extra_min": 11.4,
+          "n_base_segs": 3,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Trabanta",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 0.8,
+          "extra_km": 2.61,
+          "extra_min": 6.2,
+          "n_base_segs": 14,
+          "old_segment_sum": 16
+        },
+        {
+          "name": "Chemin de Daboné",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.47,
+          "extra_min": 4.7,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        },
+        {
+          "name": "Altiport",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 0.8,
+          "extra_km": 1.84,
+          "extra_min": 4.4,
+          "n_base_segs": 4,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Mix",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 3.0,
+          "extra_km": 1.17,
+          "extra_min": 3.3,
+          "n_base_segs": 3,
+          "old_segment_sum": 9
+        },
+        {
+          "name": "Piste Sans Nom 43",
+          "max_extra_arc": 4,
+          "max_total_arc": 4,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.05,
+          "extra_min": 2.8,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        }
+      ],
+      "edge_passages": {
+        "168": 2,
+        "170": 1,
+        "420": 1,
+        "300": 1,
+        "304": 1,
+        "169": 1,
+        "174": 1,
+        "171": 2,
+        "301": 2,
+        "172": 3,
+        "229": 3,
+        "230": 1,
+        "286": 1,
+        "173": 4,
+        "227": 1,
+        "228": 1,
+        "273": 1,
+        "113": 1,
+        "231": 3,
+        "287": 2,
+        "278": 1,
+        "50": 8,
+        "42": 3,
+        "482": 1,
+        "282": 1,
+        "284": 3,
+        "285": 1,
+        "280": 2,
+        "279": 1,
+        "283": 3,
+        "290": 1,
+        "166": 1,
+        "16": 1,
+        "101": 1,
+        "7": 4,
+        "6": 4,
+        "470": 4,
+        "23": 2,
+        "157": 1,
+        "161": 2,
+        "43": 1,
+        "162": 1,
+        "164": 1,
+        "99": 2,
+        "419": 1,
+        "428": 1,
+        "100": 1,
+        "155": 1,
+        "400": 2,
+        "328": 1,
+        "399": 1,
+        "167": 2,
+        "122": 2,
+        "178": 1,
+        "204": 1,
+        "123": 1,
+        "432": 2,
+        "160": 3,
+        "205": 2,
+        "276": 4,
+        "14": 3,
+        "277": 3,
+        "323": 1,
+        "150": 2,
+        "275": 5,
+        "1": 3,
+        "129": 1,
+        "151": 1,
+        "317": 1,
+        "176": 2,
+        "177": 1,
+        "291": 1,
+        "382": 1,
+        "36": 7,
+        "383": 2,
+        "90": 2,
+        "96": 1,
+        "238": 2,
+        "241": 1,
+        "91": 2,
+        "148": 1,
+        "239": 3,
+        "236": 2,
+        "414": 1,
+        "45": 2,
+        "95": 1,
+        "237": 1,
+        "120": 1,
+        "369": 2,
+        "111": 5,
+        "244": 1,
+        "487": 3,
+        "245": 1,
+        "103": 2,
+        "108": 1,
+        "104": 1,
+        "418": 1,
+        "102": 2,
+        "105": 2,
+        "106": 1,
+        "107": 1,
+        "147": 3,
+        "57": 4,
+        "256": 3,
+        "257": 3,
+        "408": 1,
+        "64": 3,
+        "66": 1,
+        "342": 1,
+        "315": 1,
+        "62": 3,
+        "135": 2,
+        "139": 1,
+        "387": 1,
+        "393": 2,
+        "68": 1,
+        "136": 2,
+        "326": 1,
+        "388": 1,
+        "394": 1,
+        "436": 1,
+        "138": 1,
+        "392": 1,
+        "324": 1,
+        "396": 1,
+        "325": 2,
+        "397": 2,
+        "89": 5,
+        "134": 1,
+        "442": 4,
+        "384": 1,
+        "86": 4,
+        "146": 1,
+        "385": 2,
+        "87": 1,
+        "156": 1,
+        "293": 1,
+        "401": 1,
+        "425": 1,
+        "88": 1,
+        "142": 2,
+        "141": 1,
+        "143": 1,
+        "402": 1,
+        "314": 1,
+        "144": 1,
+        "145": 2,
+        "125": 1,
+        "185": 3,
+        "126": 3,
+        "196": 2,
+        "19": 4,
+        "307": 2,
+        "309": 2,
+        "154": 1,
+        "308": 1,
+        "310": 1,
+        "311": 1,
+        "380": 6,
+        "75": 6,
+        "197": 1,
+        "199": 1,
+        "182": 1,
+        "186": 1,
+        "474": 2,
+        "183": 1,
+        "464": 1,
+        "187": 3,
+        "179": 2,
+        "248": 1,
+        "249": 1,
+        "180": 1,
+        "220": 1,
+        "31": 1,
+        "246": 1,
+        "366": 1,
+        "210": 1,
+        "221": 2,
+        "211": 1,
+        "212": 1,
+        "27": 3,
+        "222": 1,
+        "225": 1,
+        "247": 1,
+        "363": 1,
+        "73": 1,
+        "80": 2,
+        "297": 1,
+        "362": 1,
+        "79": 1,
+        "361": 1,
+        "395": 1,
+        "462": 4,
+        "82": 2,
+        "85": 2,
+        "175": 1,
+        "370": 2,
+        "364": 2,
+        "140": 2,
+        "201": 1,
+        "116": 1,
+        "250": 1,
+        "365": 1,
+        "202": 1,
+        "117": 1,
+        "251": 1,
+        "438": 1,
+        "292": 1,
+        "337": 3,
+        "203": 1,
+        "48": 4,
+        "258": 2,
+        "353": 1,
+        "13": 3,
+        "340": 1,
+        "347": 1,
+        "360": 1,
+        "330": 1,
+        "332": 1,
+        "338": 1,
+        "341": 1,
+        "259": 1,
+        "260": 1,
+        "70": 1,
+        "218": 1,
+        "295": 2,
+        "356": 5,
+        "61": 1,
+        "219": 1,
+        "296": 1,
+        "479": 1,
+        "298": 1,
+        "348": 1,
+        "358": 1,
+        "359": 2,
+        "98": 2,
+        "421": 1,
+        "349": 5,
+        "389": 2,
+        "213": 2,
+        "427": 1,
+        "350": 1,
+        "354": 1,
+        "214": 3,
+        "351": 4,
+        "355": 3,
+        "97": 2,
+        "254": 2,
+        "305": 1,
+        "409": 1,
+        "457": 1,
+        "9": 1,
+        "252": 1,
+        "253": 1,
+        "306": 1,
+        "444": 1,
+        "410": 2,
+        "403": 1,
+        "11": 2,
+        "264": 2,
+        "390": 1,
+        "406": 1,
+        "81": 3,
+        "83": 3,
+        "0": 3,
+        "84": 1,
+        "455": 2,
+        "60": 1,
+        "92": 1,
+        "121": 1,
+        "94": 2,
+        "149": 1,
+        "93": 2,
+        "422": 1,
+        "321": 2,
+        "242": 4,
+        "119": 2,
+        "233": 2,
+        "344": 2,
+        "345": 3,
+        "109": 1,
+        "368": 1,
+        "374": 2,
+        "110": 1,
+        "39": 2,
+        "5": 1,
+        "112": 1,
+        "336": 2,
+        "299": 3,
+        "114": 4,
+        "232": 6,
+        "115": 1,
+        "303": 3,
+        "281": 1,
+        "454": 1,
+        "118": 1,
+        "192": 1,
+        "320": 2,
+        "234": 1,
+        "240": 1,
+        "29": 2,
+        "30": 1,
+        "327": 2,
+        "398": 1,
+        "433": 1,
+        "124": 1,
+        "367": 1,
+        "318": 2,
+        "153": 2,
+        "319": 1,
+        "127": 2,
+        "294": 1,
+        "128": 3,
+        "10": 3,
+        "58": 2,
+        "63": 2,
+        "130": 1,
+        "152": 1,
+        "131": 2,
+        "132": 2,
+        "133": 1,
+        "274": 1,
+        "316": 1,
+        "137": 1,
+        "386": 1,
+        "376": 2,
+        "440": 2,
+        "49": 2,
+        "378": 3,
+        "379": 4,
+        "243": 2,
+        "74": 1,
+        "55": 2,
+        "191": 2,
+        "322": 3,
+        "158": 1,
+        "381": 1,
+        "159": 2,
+        "165": 1,
+        "209": 4,
+        "207": 5,
+        "163": 2,
+        "208": 8,
+        "288": 1,
+        "289": 1,
+        "17": 6,
+        "417": 3,
+        "181": 2,
+        "41": 2,
+        "184": 1,
+        "188": 1,
+        "189": 1,
+        "190": 1,
+        "193": 1,
+        "195": 1,
+        "2": 1,
+        "4": 1,
+        "198": 2,
+        "206": 2,
+        "312": 1,
+        "215": 2,
+        "426": 1,
+        "216": 1,
+        "412": 1,
+        "413": 2,
+        "217": 1,
+        "22": 2,
+        "51": 1,
+        "223": 2,
+        "224": 1,
+        "226": 1,
+        "235": 2,
+        "255": 3,
+        "35": 2,
+        "261": 1,
+        "411": 1,
+        "262": 2,
+        "20": 1,
+        "263": 1,
+        "269": 1,
+        "265": 3,
+        "266": 1,
+        "271": 2,
+        "267": 3,
+        "268": 2,
+        "270": 1,
+        "77": 3,
+        "302": 1,
+        "333": 1,
+        "334": 2,
+        "335": 1,
+        "486": 1,
+        "53": 1,
+        "346": 4,
+        "313": 1,
+        "329": 1,
+        "331": 3,
+        "339": 1,
+        "343": 1,
+        "352": 3,
+        "357": 1,
+        "71": 3,
+        "371": 1,
+        "404": 1,
+        "372": 1,
+        "405": 1,
+        "373": 1,
+        "431": 1,
+        "485": 1,
+        "375": 1,
+        "377": 1,
+        "435": 2,
+        "429": 3,
+        "430": 3,
+        "391": 2,
+        "407": 1,
+        "28": 4,
+        "69": 3,
+        "481": 1,
+        "415": 1,
+        "443": 1,
+        "416": 1,
+        "424": 2,
+        "423": 1,
+        "32": 3
+      }
+    },
+    {
+      "id": "pistes_nommees_seules",
+      "group": "Seuil",
+      "label": "Pistes nommées uniquement (sans pistes sans nom OSM)",
+      "params": {
+        "include_freeride": true,
+        "allow_downhill_cabin": true,
+        "use_savoleyres_link": true,
+        "wait_lift_min": 3.0,
+        "speed_factor": 1.0,
+        "min_req_named_m": 120,
+        "min_req_unnamed_m": 1000000000,
+        "objective": "time",
+        "id": "pistes_nommees_seules",
+        "group": "Seuil",
+        "label": "Pistes nommées uniquement (sans pistes sans nom OSM)"
+      },
+      "start_node": 17,
+      "start_label": "Médran (Verbier)",
+      "scc1_nodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        53,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        162,
+        163,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        259
+      ],
+      "n_nodes_active": 228,
+      "n_nodes_scc1": 250,
+      "n_pistes_req": 105,
+      "km_req": 145.6,
+      "km_total_ski": 217.7,
+      "total_lifts_taken": 113,
+      "n_lifts_up": 112,
+      "n_lifts_down": 1,
+      "n_distinct_lifts": 48,
+      "comps_before": 2,
+      "T_bridge_min": 21.2,
+      "T_req_min": 455.1,
+      "T_extra_min": 1114.5,
+      "T_star_min": 1569.6,
+      "T_req_fmt": "7 h 35",
+      "T_extra_fmt": "18 h 35",
+      "T_star_fmt": "26 h 10",
+      "ratio": 3.45,
+      "n_steps": 606,
+      "lb_deg": 1548.4,
+      "gap_deg_pct": 1.37,
+      "lb_cert": 1569.56,
+      "gap_cert_pct": 0.0,
+      "forced_bridges": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "arc_uv": "Châble - Verbier",
+          "arc_vu": "Châble - Verbier (descente)",
+          "bonus": 21.16,
+          "unit": "min"
+        }
+      ],
+      "bridges_added": [
+        {
+          "u": 7,
+          "v": 17,
+          "u_label": "Bas Châble - Mayens de Bruson",
+          "v_label": "Médran (Verbier)",
+          "time_min": 21.16
+        }
+      ],
+      "downhill_cabins_used": [
+        {
+          "name": "Châble - Verbier",
+          "passages": 1,
+          "from_label": "Médran (Verbier)",
+          "to_label": "Bas Châble - Mayens de Bruson",
+          "weight_min": 10.58
+        }
+      ],
+      "time_breakdown": {
+        "pistes_req_pct": 29.0,
+        "pistes_transit_pct": 11.4,
+        "remontees_trajet_pct": 35.4,
+        "remontees_attente_pct": 21.6,
+        "navette_et_opt_pct": 2.6
+      },
+      "savoleyres_alt_path": [],
+      "has_bruson": true,
+      "has_savoleyres": true,
+      "top_lifts": [
+        [
+          "Pasay",
+          8
+        ],
+        [
+          "Mayentzet",
+          8
+        ],
+        [
+          "Attelas",
+          5
+        ],
+        [
+          "Grand-Tsai",
+          5
+        ],
+        [
+          "Greppon Blanc 2",
+          4
+        ],
+        [
+          "Muraz",
+          4
+        ],
+        [
+          "Nord",
+          4
+        ],
+        [
+          "Moay",
+          3
+        ]
+      ],
+      "top_extra_pistes": [
+        [
+          "La Pasay FIS",
+          5
+        ],
+        [
+          "Trabanta",
+          4
+        ],
+        [
+          "Chemin de Daboné",
+          4
+        ],
+        [
+          "Lac",
+          4
+        ],
+        [
+          "La Chaux",
+          4
+        ],
+        [
+          "Piste Sans Nom 64",
+          4
+        ],
+        [
+          "Piste Sans Nom 3",
+          3
+        ],
+        [
+          "Tortin - Siviez",
+          3
+        ]
+      ],
+      "top_extra_pistes_detail": [
+        {
+          "name": "La Pasay FIS",
+          "max_extra_arc": 5,
+          "max_total_arc": 6,
+          "equiv_full_runs": 1.8,
+          "extra_km": 2.74,
+          "extra_min": 11.4,
+          "n_base_segs": 3,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Trabanta",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 0.8,
+          "extra_km": 2.55,
+          "extra_min": 6.1,
+          "n_base_segs": 14,
+          "old_segment_sum": 14
+        },
+        {
+          "name": "Chemin de Daboné",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 4.0,
+          "extra_km": 1.47,
+          "extra_min": 4.7,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        },
+        {
+          "name": "Lac",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 1.0,
+          "extra_km": 1.49,
+          "extra_min": 3.6,
+          "n_base_segs": 10,
+          "old_segment_sum": 12
+        },
+        {
+          "name": "La Chaux",
+          "max_extra_arc": 4,
+          "max_total_arc": 5,
+          "equiv_full_runs": 1.0,
+          "extra_km": 1.15,
+          "extra_min": 2.8,
+          "n_base_segs": 6,
+          "old_segment_sum": 9
+        },
+        {
+          "name": "Piste Sans Nom 64",
+          "max_extra_arc": 4,
+          "max_total_arc": 4,
+          "equiv_full_runs": 4.0,
+          "extra_km": 0.32,
+          "extra_min": 0.8,
+          "n_base_segs": 1,
+          "old_segment_sum": 4
+        },
+        {
+          "name": "Piste Sans Nom 3",
+          "max_extra_arc": 3,
+          "max_total_arc": 3,
+          "equiv_full_runs": 1.8,
+          "extra_km": 3.31,
+          "extra_min": 9.0,
+          "n_base_segs": 4,
+          "old_segment_sum": 7
+        },
+        {
+          "name": "Tortin - Siviez",
+          "max_extra_arc": 3,
+          "max_total_arc": 4,
+          "equiv_full_runs": 1.3,
+          "extra_km": 2.92,
+          "extra_min": 7.0,
+          "n_base_segs": 5,
+          "old_segment_sum": 6
+        }
+      ],
+      "edge_passages": {
+        "168": 2,
+        "170": 1,
+        "300": 1,
+        "304": 1,
+        "169": 1,
+        "174": 1,
+        "171": 1,
+        "301": 2,
+        "172": 3,
+        "229": 3,
+        "230": 1,
+        "286": 1,
+        "173": 4,
+        "227": 1,
+        "228": 1,
+        "273": 1,
+        "113": 1,
+        "231": 3,
+        "287": 2,
+        "278": 1,
+        "50": 8,
+        "42": 3,
+        "482": 1,
+        "282": 1,
+        "284": 3,
+        "285": 1,
+        "280": 2,
+        "279": 1,
+        "283": 3,
+        "290": 1,
+        "166": 1,
+        "16": 1,
+        "101": 1,
+        "7": 2,
+        "6": 3,
+        "470": 2,
+        "23": 2,
+        "157": 1,
+        "161": 2,
+        "43": 1,
+        "162": 1,
+        "164": 1,
+        "99": 2,
+        "100": 1,
+        "155": 1,
+        "167": 2,
+        "122": 1,
+        "178": 1,
+        "204": 1,
+        "123": 1,
+        "432": 1,
+        "160": 3,
+        "205": 1,
+        "276": 4,
+        "14": 1,
+        "277": 3,
+        "323": 1,
+        "150": 2,
+        "275": 4,
+        "1": 5,
+        "129": 1,
+        "151": 1,
+        "317": 1,
+        "176": 2,
+        "177": 1,
+        "291": 1,
+        "90": 2,
+        "96": 1,
+        "238": 3,
+        "241": 1,
+        "91": 2,
+        "148": 1,
+        "239": 4,
+        "236": 2,
+        "45": 2,
+        "95": 1,
+        "237": 1,
+        "111": 5,
+        "244": 1,
+        "487": 1,
+        "36": 8,
+        "245": 1,
+        "103": 1,
+        "108": 1,
+        "104": 1,
+        "102": 2,
+        "105": 2,
+        "106": 1,
+        "107": 1,
+        "147": 1,
+        "57": 2,
+        "256": 1,
+        "257": 1,
+        "315": 1,
+        "62": 1,
+        "135": 1,
+        "139": 1,
+        "68": 2,
+        "136": 1,
+        "326": 1,
+        "138": 1,
+        "324": 1,
+        "325": 2,
+        "89": 4,
+        "134": 1,
+        "442": 2,
+        "384": 1,
+        "86": 3,
+        "146": 1,
+        "87": 1,
+        "156": 1,
+        "293": 1,
+        "425": 1,
+        "88": 1,
+        "142": 2,
+        "141": 1,
+        "143": 1,
+        "144": 1,
+        "145": 2,
+        "125": 1,
+        "185": 3,
+        "126": 3,
+        "196": 2,
+        "19": 4,
+        "307": 2,
+        "309": 2,
+        "154": 1,
+        "308": 1,
+        "310": 1,
+        "311": 1,
+        "197": 1,
+        "199": 1,
+        "182": 1,
+        "186": 1,
+        "474": 2,
+        "183": 1,
+        "464": 1,
+        "187": 3,
+        "179": 2,
+        "248": 1,
+        "249": 1,
+        "180": 1,
+        "220": 1,
+        "31": 1,
+        "246": 1,
+        "366": 1,
+        "210": 1,
+        "221": 2,
+        "211": 1,
+        "212": 1,
+        "27": 3,
+        "222": 1,
+        "225": 1,
+        "247": 1,
+        "363": 1,
+        "73": 1,
+        "80": 2,
+        "297": 1,
+        "362": 1,
+        "79": 1,
+        "361": 1,
+        "462": 4,
+        "175": 1,
+        "370": 2,
+        "364": 2,
+        "140": 2,
+        "201": 1,
+        "116": 1,
+        "250": 1,
+        "365": 1,
+        "202": 1,
+        "117": 1,
+        "251": 1,
+        "438": 1,
+        "292": 1,
+        "337": 3,
+        "203": 1,
+        "48": 4,
+        "258": 2,
+        "353": 1,
+        "13": 3,
+        "340": 1,
+        "347": 1,
+        "360": 1,
+        "330": 1,
+        "332": 1,
+        "338": 1,
+        "341": 1,
+        "259": 1,
+        "260": 1,
+        "70": 1,
+        "218": 1,
+        "295": 2,
+        "356": 5,
+        "61": 1,
+        "219": 1,
+        "296": 1,
+        "479": 1,
+        "298": 1,
+        "348": 1,
+        "358": 1,
+        "359": 2,
+        "98": 2,
+        "349": 3,
+        "213": 1,
+        "350": 1,
+        "354": 1,
+        "214": 1,
+        "351": 4,
+        "355": 3,
+        "97": 1,
+        "254": 2,
+        "305": 1,
+        "457": 2,
+        "9": 1,
+        "252": 1,
+        "253": 1,
+        "306": 1,
+        "81": 3,
+        "82": 1,
+        "85": 2,
+        "83": 2,
+        "0": 3,
+        "84": 1,
+        "455": 1,
+        "60": 1,
+        "92": 1,
+        "121": 1,
+        "94": 2,
+        "149": 1,
+        "93": 2,
+        "321": 2,
+        "242": 5,
+        "119": 3,
+        "233": 2,
+        "344": 2,
+        "66": 1,
+        "64": 3,
+        "408": 1,
+        "345": 3,
+        "109": 1,
+        "368": 1,
+        "374": 1,
+        "110": 1,
+        "383": 1,
+        "112": 1,
+        "336": 2,
+        "299": 3,
+        "114": 4,
+        "232": 6,
+        "115": 1,
+        "303": 3,
+        "281": 1,
+        "454": 1,
+        "118": 1,
+        "192": 1,
+        "320": 2,
+        "120": 1,
+        "369": 2,
+        "234": 1,
+        "240": 1,
+        "29": 3,
+        "327": 2,
+        "124": 1,
+        "367": 1,
+        "318": 2,
+        "153": 2,
+        "319": 1,
+        "127": 2,
+        "294": 1,
+        "128": 3,
+        "58": 2,
+        "10": 3,
+        "63": 2,
+        "130": 1,
+        "152": 1,
+        "131": 2,
+        "132": 2,
+        "133": 1,
+        "274": 1,
+        "316": 1,
+        "137": 1,
+        "49": 4,
+        "378": 2,
+        "243": 2,
+        "55": 2,
+        "74": 1,
+        "191": 2,
+        "322": 3,
+        "158": 1,
+        "381": 1,
+        "159": 2,
+        "165": 1,
+        "209": 3,
+        "207": 4,
+        "163": 2,
+        "208": 5,
+        "288": 1,
+        "289": 1,
+        "17": 5,
+        "417": 2,
+        "181": 2,
+        "41": 2,
+        "184": 1,
+        "188": 1,
+        "189": 1,
+        "190": 1,
+        "193": 1,
+        "195": 1,
+        "2": 1,
+        "4": 1,
+        "198": 2,
+        "206": 1,
+        "312": 1,
+        "215": 1,
+        "216": 1,
+        "217": 1,
+        "22": 2,
+        "51": 1,
+        "223": 2,
+        "224": 1,
+        "226": 1,
+        "235": 2,
+        "11": 3,
+        "255": 1,
+        "35": 2,
+        "261": 2,
+        "262": 2,
+        "263": 1,
+        "269": 1,
+        "264": 1,
+        "265": 2,
+        "266": 1,
+        "271": 1,
+        "267": 2,
+        "268": 1,
+        "270": 1,
+        "77": 2,
+        "302": 1,
+        "333": 1,
+        "334": 2,
+        "335": 1,
+        "486": 1,
+        "53": 1,
+        "346": 4,
+        "313": 1,
+        "314": 1,
+        "328": 1,
+        "329": 1,
+        "331": 3,
+        "339": 1,
+        "342": 1,
+        "343": 1,
+        "352": 3,
+        "357": 1,
+        "371": 1,
+        "372": 1,
+        "32": 1,
+        "410": 2,
+        "443": 1,
+        "424": 1,
+        "39": 1,
+        "5": 1,
+        "398": 1,
+        "379": 2,
+        "380": 3,
+        "75": 3,
+        "71": 2,
+        "385": 1,
+        "429": 1,
+        "430": 1
+      }
     }
   ],
   "robustness": [
@@ -8515,8 +11868,8 @@
       "n_pistes_req": 142,
       "km_req": 173.0,
       "T_req": "8 h 50",
-      "T_star": "30 h 11",
-      "ratio": 3.41,
+      "T_star": "30 h 50",
+      "ratio": 3.49,
       "total_lifts_taken": 132,
       "delta_fmt": "Référence"
     },
@@ -8527,10 +11880,10 @@
       "n_pistes_req": 137,
       "km_req": 169.3,
       "T_req": "8 h 34",
-      "T_star": "31 h 06",
-      "ratio": 3.63,
+      "T_star": "31 h 44",
+      "ratio": 3.71,
       "total_lifts_taken": 138,
-      "delta_fmt": "+0 h 55 (+3.1%)"
+      "delta_fmt": "+0 h 54 (+2.9%)"
     },
     {
       "id": "hub_160m",
@@ -8539,10 +11892,10 @@
       "n_pistes_req": 141,
       "km_req": 171.4,
       "T_req": "8 h 45",
-      "T_star": "28 h 53",
-      "ratio": 3.3,
+      "T_star": "29 h 36",
+      "ratio": 3.38,
       "total_lifts_taken": 127,
-      "delta_fmt": "-1 h 18 (-4.3%)"
+      "delta_fmt": "-1 h 14 (-4.0%)"
     },
     {
       "id": "junc_30m",
@@ -8551,8 +11904,8 @@
       "n_pistes_req": 141,
       "km_req": 172.8,
       "T_req": "8 h 50",
-      "T_star": "30 h 11",
-      "ratio": 3.42,
+      "T_star": "30 h 50",
+      "ratio": 3.49,
       "total_lifts_taken": 132,
       "delta_fmt": "+0 h 00 (+0.0%)"
     },
@@ -8566,7 +11919,7 @@
       "T_star": "29 h 22",
       "ratio": 3.54,
       "total_lifts_taken": 132,
-      "delta_fmt": "-0 h 48 (-2.7%)"
+      "delta_fmt": "-1 h 28 (-4.8%)"
     }
   ]
 }

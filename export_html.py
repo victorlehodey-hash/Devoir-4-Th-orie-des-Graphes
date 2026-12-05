@@ -47,6 +47,7 @@ h2{margin:0 0 10px;font-size:24px}
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
+const HEAT = ['#e5e7eb','#84b9f3','#338ced','#1b64be','#0e3d7e'];
 const DATA = __PAYLOAD__;
 const NODE_BY_ID = Object.fromEntries(DATA.nodes.map(n => [n.id, n]));
 const COLS = {blue:'#1f5fd6', novice:'#22c55e', red:'#dc2626', black:'#111827', freeride:'#eab308', unknown:'#64748b'};
@@ -333,11 +334,11 @@ tr.sc-row.active{background:#e8f0fe;font-weight:600}
   </div>
 
   <div class="leg">
-    <span><i style="border-color:#cbd5e1"></i>0 passage</span>
-    <span><i style="border-color:#1f5fd6"></i>1 passage</span>
-    <span><i style="border-color:#f2b705"></i>2 passages</span>
-    <span><i style="border-color:#ff7a1a"></i>3 passages</span>
-    <span><i style="border-color:#c2185b"></i>4+ passages</span>
+    <span><i style="border-color:#e5e7eb"></i>Arc non emprunté (0)</span>
+    <span><i style="border-color:#84b9f3"></i>1 passage</span>
+    <span><i style="border-color:#338ced"></i>2 passages</span>
+    <span><i style="border-color:#1b64be"></i>3 passages</span>
+    <span><i style="border-color:#0e3d7e"></i>4 passages et +</span>
   </div>
 
   <div id="map"></div>
