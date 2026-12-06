@@ -5,14 +5,17 @@ from export_html import export_html_solution
 from solveur import fmt_delta, solve_scenario
 
 try:
-    import creer_noeuds
+    import creer_noeuds as creer_noeuds
 except ImportError:
     creer_noeuds = None
 
-BASE_DIR = Path(__file__).resolve().parent
-GRAPH_JSON_IN = BASE_DIR / "graphe_4vallees.json"
-SOLUTION_JSON_OUT = BASE_DIR / "parcours_optimal_4vallees.json"
-HTML_SOL_OUT = BASE_DIR / "parcours_optimal_4vallees.html"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT_DIR / "data"
+HTML_DIR = ROOT_DIR / "html"
+
+GRAPH_JSON_IN = DATA_DIR / "graphe_4vallees.json"
+SOLUTION_JSON_OUT = DATA_DIR / "parcours_optimal_4vallees.json"
+HTML_SOL_OUT = HTML_DIR / "parcours_optimal_4vallees.html"
 
 RUN_ROBUSTNESS_TESTS = True
 INCLUDE_EXTRA_SCENARIOS = True  # Ajoute l'objectif lexicographique + pistes nommées seules
@@ -317,6 +320,9 @@ def main():
 
     robustness_rows = run_robustness_suite(results[0]["T_star_min"])
     print_audit_diagnostics(results)
+
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    HTML_DIR.mkdir(parents=True, exist_ok=True)
 
     SOLUTION_JSON_OUT.write_text(
         json.dumps({"scenarios": results, "robustness": robustness_rows}, ensure_ascii=False, indent=2),

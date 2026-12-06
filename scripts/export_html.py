@@ -47,7 +47,6 @@ h2{margin:0 0 10px;font-size:24px}
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const HEAT = ['#e5e7eb','#84b9f3','#338ced','#1b64be','#0e3d7e'];
 const DATA = __PAYLOAD__;
 const NODE_BY_ID = Object.fromEntries(DATA.nodes.map(n => [n.id, n]));
 const COLS = {blue:'#1f5fd6', novice:'#22c55e', red:'#dc2626', black:'#111827', freeride:'#eab308', unknown:'#64748b'};
@@ -168,6 +167,7 @@ couleur.options.bounds = zone;
 </script>
 </body>
 </html>"""
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(html_tpl.replace("__PAYLOAD__", payload), encoding="utf-8")
 
 
@@ -387,7 +387,7 @@ tr.sc-row.active{background:#e8f0fe;font-weight:600}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const APP = __PAYLOAD__;
-const HEAT = ['#cbd5e1','#1f5fd6','#f2b705','#ff7a1a','#c2185b'];
+const HEAT = ['#e5e7eb','#84b9f3','#338ced','#1b64be','#0e3d7e'];
 const hcol = p => HEAT[Math.min(p, 4)];
 
 const gris = L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg',{maxZoom:17,attribution:'© swisstopo'});
