@@ -39,12 +39,12 @@ AUTO_REVERSE_THRESHOLD_M = 5.0  # Retourne un tronçon OSM si pente inversée > 
 REVERSED_OSM_IDS = {314117011}
 
 SPEED_KMH = {
-    "blue": 25.0,
+    "blue": 28.0,
     "novice": 20.0,
-    "red": 22.0,
-    "black": 16.0,
-    "freeride": 14.0,
-    "unknown": 20.0,
+    "red": 32.0,
+    "black": 30.0,
+    "freeride": 18.0,
+    "unknown": 25.0,
 }
 
 # Vitesses forfaitaires historiques (utilisées uniquement si use_real_lift_times=False)
@@ -832,6 +832,59 @@ def build_graph(
             "p": [p1, p2],
         })
 
+    # Liaison à pied : fin de l'Itinéraire Le Châble -> départ des télécabines du Châble (5 min)
+    CHABLE_ITIN_END = (46.078413, 7.212887)
+    BAS_CHABLE = (46.078615, 7.214593)
+
+    hub_nodes_only = [nd for nd in nodes if nd["is_hub"]]
+    n_bas_chable = min(
+        hub_nodes_only,
+        key=lambda nd: haversine_m((nd["lat"], nd["lon"]), BAS_CHABLE),
+    )
+
+    chable_itin_edges = [
+        e for e in edges
+        if e["kind"] == "piste"
+        and "itineraire" in _norm_txt(e["name"])
+        and "chable" in _norm_txt(e["name"])
+    ]
+    if chable_itin_edges:
+        e_chable = min(
+            chable_itin_edges,
+            key=lambda e: haversine_m(
+                (nodes[e["v"]]["lat"], nodes[e["v"]]["lon"]), CHABLE_ITIN_END
+            ),
+        )
+        n_chable_end = nodes[e_chable["v"]]
+    else:
+        n_chable_end = min(
+            nodes,
+            key=lambda nd: haversine_m((nd["lat"], nd["lon"]), CHABLE_ITIN_END),
+        )
+
+    if (
+        n_chable_end["id"] != n_bas_chable["id"]
+        and haversine_m((n_chable_end["lat"], n_chable_end["lon"]), CHABLE_ITIN_END) < 300.0
+    ):
+        p1 = [n_chable_end["lat"], n_chable_end["lon"]]
+        p2 = [n_bas_chable["lat"], n_bas_chable["lon"]]
+        dist = round(haversine_m(p1, p2))
+        edges.append({
+            "u": n_chable_end["id"],
+            "v": n_bas_chable["id"],
+            "kind": "link",
+            "name": "Marche Fin Itinéraire Le Châble -> Télécabines Le Châble",
+            "cat": "navette",
+            "piste_id": "link|chable_marche",
+            "length_m": dist,
+            "length_3d_m": dist,
+            "elev_drop_m": 0.0,
+            "ride_min": 5.0,
+            "weight": 5.0,
+            "required": False,
+            "p": [p1, p2],
+        })
+    
     G_full = nx.MultiDiGraph()
     for nd in nodes:
         G_full.add_node(nd["id"], **nd)
